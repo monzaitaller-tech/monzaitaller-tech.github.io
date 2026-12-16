@@ -177,6 +177,17 @@ footer a{color:var(--muted)}
 }
 @media (max-width:30rem){.lines li{font-size:.92rem}.say{font-size:.85rem}.tot strong{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+#instalar{padding:4.5rem 0;border-top:1px solid var(--line2)}
+#instalar h2{margin:0 0 .6rem}
+#instalar .lead{max-width:38rem;margin:0 0 1.6rem;opacity:.85}
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.6rem 0}
+.inst-grid div{border:1px solid var(--line2);border-radius:.8rem;padding:1.1rem 1.2rem}
+.inst-grid h3{margin:0 0 .5rem;font-size:1.05rem}
+.inst-grid ol{margin:0;padding-left:1.2rem;line-height:1.55}
+.stores{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.store{border:1.5px dashed var(--line2);border-radius:.65rem;padding:.6rem 1.1rem;font-size:.95rem;opacity:.75}
+.inst-hl{outline:2px solid var(--signal);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -184,7 +195,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <header class="top">
       <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f33" stroke="#2a4a66" stroke-width="2"/><path d="M14 52V14L32 36L50 14V52" fill="none" stroke="#f2b632" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>Monzai</a>
-      <nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
       <a class="btn sm" href="#beta">Quiero probarla</a>
     </header>
     <div class="hero-grid">
@@ -332,7 +343,7 @@ footer a{color:var(--muted)}
         </ul>
       </article>
     </div>
-    <p class="note"><strong>Durante la beta todo es gratis.</strong> Estos son los precios previstos de lanzamiento, sin IVA.</p>
+    <p class="note"><strong>Durante la beta todo es gratis.</strong> Estos son los precios previstos de lanzamiento, con IVA incluido. Al lanzar, empiezas con 14 días de prueba gratis: se pide una tarjeta, pero no se cobra nada durante la prueba; después el cobro es mensual automático y puedes cancelar cuando quieras.</p>
   </div>
 </section>
 
@@ -341,7 +352,7 @@ footer a{color:var(--muted)}
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
       <details><summary>¿Tengo que instalar algo?</summary><p>No. Monzai funciona en el navegador del móvil y del ordenador. Puedes añadirla a la pantalla de inicio para abrirla como una app.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Durante la beta es gratis. Los precios previstos están más arriba, sin permanencia y sin IVA.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Durante la beta es gratis. Los precios previstos están más arriba, con IVA incluido y sin permanencia. Al lanzar habrá 14 días de prueba gratis (con tarjeta, sin cobro durante la prueba) y después cobro mensual automático, cancelable cuando quieras.</p></details>
       <details><summary>¿Las facturas valen para Hacienda?</summary><p>Monzai genera facturas con numeración correlativa y los datos que exige la ley. Estamos en beta y todavía no incorpora Veri*Factu. Las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada.</p></details>
       <details><summary>¿Puedo usar mis propios precios?</summary><p>Sí. Al crear la cuenta eliges tu oficio y la app te da partidas de ejemplo. Las cambias por las tuyas, y los presupuestos usan siempre tu catálogo.</p></details>
       <details><summary>¿Qué ve mi cliente?</summary><p>Un presupuesto con tu logo, los conceptos y el total, sin tus costes ni tu margen. Puede aceptarlo o rechazarlo con un toque.</p></details>
@@ -367,12 +378,23 @@ footer a{color:var(--muted)}
       <div class="result" id="res" hidden>
         <strong>Tu mensaje está listo</strong>
         <p id="msg"></p>
-        <div class="cta"><a class="btn" id="wa" href="#" hidden>Enviar por WhatsApp</a><button class="btn ghost" id="cp" type="button">Copiar mensaje</button></div>
+        <div class="cta"><a class="btn" id="wa" href="#" hidden>Enviar por WhatsApp</a><a class="btn" id="em" href="#">Enviar por correo</a><button class="btn ghost" id="cp" type="button">Copiar mensaje</button></div>
         <p class="muted" id="hint" style="margin-top:.9rem"></p>
       </div>
     </div>
   </div>
 </section>
+
+<section id="instalar"><div class="wrap">
+  <h2>Instala Monzai en tu móvil</h2>
+  <p class="lead">No hace falta ir a ninguna tienda. Ábrela, añádela a tu pantalla de inicio y la tendrás como cualquier otra app, con su icono.</p>
+  <a class="btn" href="https://app.monzai.es" id="inst-btn">Abrir Monzai</a>
+  <div class="inst-grid">
+    <div id="inst-ios"><h3>iPhone</h3><ol><li>Abre app.monzai.es en Safari.</li><li>Pulsa el botón de compartir (cuadrado con flecha).</li><li>Elige «Añadir a pantalla de inicio».</li></ol></div>
+    <div id="inst-android"><h3>Android</h3><ol><li>Abre app.monzai.es en Chrome.</li><li>Pulsa los tres puntos de arriba a la derecha.</li><li>Elige «Instalar aplicación».</li></ol></div>
+    <div id="inst-pc"><h3>Ordenador</h3><ol><li>Abre app.monzai.es en Chrome o Edge.</li><li>Pulsa el icono de instalar en la barra de direcciones.</li><li>Pulsa «Instalar».</li></ol></div>
+  </div>
+</div></section>
 </main>
 
 <footer>
@@ -386,7 +408,8 @@ footer a{color:var(--muted)}
 /* Ajustes: rellena estos valores cuando los tengas. */
 var CONFIG = {
   BRAND: 'Monzai',
-  WA_NUMBER: '',          /* tu WhatsApp con prefijo, sin + ni espacios (ej. 34600000000) */
+  WA_NUMBER: '34741001546',          /* tu WhatsApp con prefijo, sin + ni espacios (ej. 34600000000) */
+  EMAIL: 'monzaitaller@gmail.com',
   DEMO_URL: ''            /* enlace a una demo, si la tienes */
 };
 (function(){
@@ -427,9 +450,11 @@ var CONFIG = {
     var t=document.getElementById('t').value.trim(),k=document.getElementById('k').value,p=document.getElementById('p').value.trim();
     var text='Hola, soy '+n+(t?' de '+t:'')+' ('+k+'). Quiero probar la beta de '+CONFIG.BRAND+'.'+(p?' Mi teléfono: '+p+'.':'');
     msg.textContent=text; res.hidden=false;
-    if(CONFIG.WA_NUMBER){wa.href='https://wa.me/'+CONFIG.WA_NUMBER+'?text='+encodeURIComponent(text);wa.hidden=false;hint.textContent='';}
-    else{wa.hidden=true;hint.textContent='Copia el mensaje y envíalo por WhatsApp a quien te pasó este enlace.';}
+    var em=document.getElementById('em');em.href='mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Quiero probar '+CONFIG.BRAND)+'&body='+encodeURIComponent(text);
+    if(CONFIG.WA_NUMBER){wa.href='https://wa.me/'+CONFIG.WA_NUMBER+'?text='+encodeURIComponent(text);wa.hidden=false;hint.textContent='Tu solicitud no se envía hasta que pulses enviar en WhatsApp o en el correo.';}
+    else{wa.hidden=true;hint.textContent='Se abre tu correo con el mensaje listo: solo tienes que pulsar enviar. Si no se abre, pulsa «Enviar por correo».';}
     res.scrollIntoView({block:'nearest'});
+    if(!CONFIG.WA_NUMBER){setTimeout(function(){location.href=em.href;},400);}
   });
   cp.addEventListener('click',function(){
     var t=msg.textContent;
@@ -438,6 +463,8 @@ var CONFIG = {
     try{navigator.clipboard.writeText(t).then(ok,fb);}catch(e){fb();}
   });
 })();
+
+(function(){var u=navigator.userAgent,id=/iPhone|iPad|iPod/.test(u)?'inst-ios':/Android/.test(u)?'inst-android':'inst-pc',e=document.getElementById(id);if(e)e.classList.add('inst-hl');})();
 </script>
 </body>
 </html>
