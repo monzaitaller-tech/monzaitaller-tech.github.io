@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Monzai: app de presupuestos y facturas para autónomos</title>
+<title>Monzai: app de presupuestos y facturas para autónomos y oficios</title>
 <meta name="description" content="App para autónomos de oficio: dicta el presupuesto, tu cliente lo acepta por WhatsApp y controlas facturas y cobros desde el móvil. Empieza gratis.">
 <link rel="canonical" href="https://monzai.es/">
 <meta name="robots" content="index,follow">
@@ -183,7 +183,7 @@ footer a{color:var(--muted)}
   .hero-grid,.form-box,.step,.ai-grid{grid-template-columns:1fr;gap:2.5rem}
   .hero-grid{padding-block:2.5rem 3.5rem}
   .ribbon .wrap{grid-template-columns:1fr 1fr}
-  .feats,.plans{grid-template-columns:1fr;gap:2.25rem}
+  .feats,.plans{grid-template-columns:1fr;gap:1.6rem}
   .why{grid-template-columns:1fr}
   .step:nth-child(even) .txt{order:0}
   .how{gap:3.5rem}
@@ -202,15 +202,28 @@ footer a{color:var(--muted)}
 .stores{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
 .store{border:1.5px dashed var(--line2);border-radius:.65rem;padding:.6rem 1.1rem;font-size:.95rem;opacity:.75}
 .inst-hl{outline:2px solid var(--signal);outline-offset:2px}
+/* beneficios y oficios */
+#beneficios .sub{color:var(--muted);max-width:40rem;margin:.9rem 0 0}
+.gains{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.5rem}
+.gain{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:.6rem;padding:1.3rem 1.4rem;min-width:0}
+.gain b{display:block;font:700 1.25rem/1.2 var(--f-display);margin-bottom:.45rem}
+.gain p{margin:0;color:var(--muted);font-size:1rem}
+#funciones .sub{color:var(--muted);max-width:42rem;margin:.9rem 0 0}
+#oficios .sub{color:var(--muted);max-width:40rem;margin:.9rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.chips a{border:1px solid var(--line2);border-radius:999px;padding:.5rem 1rem;color:var(--fg);text-decoration:none;font-size:.98rem;background:var(--panel)}
+.chips a:hover,.chips a:focus-visible{border-color:var(--signal);color:var(--signal)}
+.chips a.all{background:var(--signal);color:var(--signal-fg);border-color:var(--signal);font-weight:700}
+@media(max-width:860px){.gains{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Monzai", "url": "https://monzai.es/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS, Android", "inLanguage": "es", "description": "App de presupuestos, facturas y cobros para autónomos de oficio. Dictas el trabajo, el cliente acepta con un enlace y controlas lo que te deben.", "image": "https://monzai.es/img/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Gratis durante la beta"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Monzai", "url": "https://monzai.es/", "logo": "https://monzai.es/img/og.jpg", "email": "info@monzai.es"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tengo que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Monzai funciona en el navegador del móvil y del ordenador. Puedes añadirla a la pantalla de inicio para abrirla como una app."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Durante la beta es gratis. Los precios previstos están más arriba, sin IVA (se suma el 21 %) y sin permanencia. Al lanzar habrá 14 días de prueba gratis (con tarjeta, sin cobro durante la prueba) y después cobro mensual automático, cancelable cuando quieras."}}, {"@type": "Question", "name": "¿Las facturas valen para Hacienda?", "acceptedAnswer": {"@type": "Answer", "text": "Monzai genera facturas con numeración correlativa y los datos que exige la ley. Estamos en beta y todavía no incorpora Veri*Factu, que será obligatorio para los programas de facturación antes del 6 de octubre de 2028 (Real Decreto-ley 43/2026, pendiente de convalidación). Las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada."}}, {"@type": "Question", "name": "¿Puedo usar mis propios precios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Al crear la cuenta eliges tu oficio y la app te da partidas de ejemplo. Las cambias por las tuyas, y los presupuestos usan siempre tu catálogo."}}, {"@type": "Question", "name": "¿Qué ve mi cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Un presupuesto con tu logo, los conceptos y el total, sin tus costes ni tu margen. Puede aceptarlo o rechazarlo con un toque."}}, {"@type": "Question", "name": "¿Para qué oficios sirve Monzai?", "acceptedAnswer": {"@type": "Answer", "text": "Para autónomos de cualquier oficio: electricistas, fontaneros, albañiles y reformas, pintores, carpinteros, talleres de coches y motos y más. Al crear la cuenta eliges tu oficio y recibes partidas de ejemplo que adaptas a tus precios."}}, {"@type": "Question", "name": "¿Cómo hago un presupuesto con Monzai?", "acceptedAnswer": {"@type": "Answer", "text": "Cuéntale el trabajo o pulsa Dictar, y Monzai propone las partidas con los precios de tu catálogo. Tú revisas el total y tu margen, lo guardas y lo envías al cliente por WhatsApp con un enlace."}}, {"@type": "Question", "name": "¿Necesito tarjeta para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Durante la beta no se pide tarjeta. Si algún día empezamos a cobrar, te avisaremos con antelación."}}, {"@type": "Question", "name": "¿Sirve para un taller mecánico?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, para presupuestos y facturas. Apuntas la matrícula, los kilómetros y el bastidor de cada vehículo, los añades a los presupuestos y facturas y ves el historial de cada coche o moto. No es un programa completo de gestión de taller: no controla el stock de recambios ni las órdenes de reparación. Si lo que necesitas es agilizar presupuestos y cobros desde el móvil, encaja bien."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Monzai", "url": "https://monzai.es/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS, Android", "inLanguage": "es", "description": "App de presupuestos, facturas y cobros para autónomos de oficio. Dictas el trabajo, el cliente acepta con un enlace y controlas lo que te deben.", "image": "https://monzai.es/img/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Gratis durante la beta"}, "featureList": ["Presupuestos por voz", "Presupuestos por capítulos", "Aceptación online del cliente", "Facturas y rectificativas", "Cobros pendientes y recordatorios", "Escaneo de facturas de proveedor", "Agenda de trabajos", "Rentabilidad por trabajo", "Resumen de impuestos y paquete para la gestoría", "Asistente de ayuda con IA"]}, {"@context": "https://schema.org", "@type": "Organization", "name": "Monzai", "url": "https://monzai.es/", "logo": "https://monzai.es/img/og.jpg", "email": "info@monzai.es"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué incluye Monzai?", "acceptedAnswer": {"@type": "Answer", "text": "Presupuestos por voz o escritos, con capítulos si los necesitas; aceptación online del cliente; facturas y rectificativas; cobros pendientes con recordatorio; escaneo de facturas de proveedor; agenda de trabajos; rentabilidad por trabajo; resumen de impuestos y paquete para tu gestor; y un asistente de ayuda con inteligencia artificial dentro de la app."}}, {"@type": "Question", "name": "¿Cómo sé si gano dinero en cada trabajo?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando un cliente acepta un presupuesto, pulsas «Seguir la rentabilidad». Apuntas los gastos de ese trabajo y Monzai te muestra lo contratado, lo cobrado, lo gastado y lo que te queda, con un aviso si estás perdiendo dinero."}}, {"@type": "Question", "name": "¿Hay ayuda si me pierdo en la app?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Dentro de la app hay un asistente con inteligencia artificial («Ayuda IA») al que preguntas cómo hacer algo y te responde paso a paso. Si no te sirve, puedes escribirnos a info@monzai.es."}}, {"@type": "Question", "name": "¿Tengo que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Monzai funciona en el navegador del móvil y del ordenador. Puedes añadirla a la pantalla de inicio para abrirla como una app."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Durante la beta es gratis. Los precios previstos están más arriba, sin IVA (se suma el 21 %) y sin permanencia. Al lanzar habrá 14 días de prueba gratis (con tarjeta, sin cobro durante la prueba) y después cobro mensual automático, cancelable cuando quieras."}}, {"@type": "Question", "name": "¿Las facturas valen para Hacienda?", "acceptedAnswer": {"@type": "Answer", "text": "Monzai genera facturas con numeración correlativa y los datos que exige la ley. Estamos en beta y todavía no incorpora Veri*Factu, que será obligatorio para los programas de facturación antes del 6 de octubre de 2028 (Real Decreto-ley 43/2026, pendiente de convalidación). Las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada."}}, {"@type": "Question", "name": "¿Puedo usar mis propios precios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Al crear la cuenta eliges tu oficio y la app te da partidas de ejemplo. Las cambias por las tuyas, y los presupuestos usan siempre tu catálogo."}}, {"@type": "Question", "name": "¿Qué ve mi cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Un presupuesto con tu logo, los conceptos y el total, sin tus costes ni tu margen. Puede aceptarlo o rechazarlo con un toque."}}, {"@type": "Question", "name": "¿Para qué oficios sirve Monzai?", "acceptedAnswer": {"@type": "Answer", "text": "Para autónomos de unos 20 oficios: electricistas, fontaneros, albañiles y reformas, pintores, carpinteros, talleres de coches y motos, climatización, cerrajeros, jardineros, limpieza, cristaleros, tejados, soladores, escayolistas, herreros, mudanzas, electrodomésticos, informáticos, piscinas y control de plagas. Al crear la cuenta eliges tu oficio y recibes partidas de ejemplo que adaptas a tus precios."}}, {"@type": "Question", "name": "¿Cómo hago un presupuesto con Monzai?", "acceptedAnswer": {"@type": "Answer", "text": "Cuéntale el trabajo o pulsa Dictar, y Monzai propone las partidas con los precios de tu catálogo. Tú revisas el total y tu margen, lo guardas y lo envías al cliente por WhatsApp con un enlace."}}, {"@type": "Question", "name": "¿Necesito tarjeta para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Durante la beta no se pide tarjeta. Si algún día empezamos a cobrar, te avisaremos con antelación."}}, {"@type": "Question", "name": "¿Sirve para un taller mecánico?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, para presupuestos y facturas. Apuntas la matrícula, los kilómetros y el bastidor de cada vehículo, los añades a los presupuestos y facturas y ves el historial de cada coche o moto. No es un programa completo de gestión de taller: no controla el stock de recambios ni las órdenes de reparación. Si lo que necesitas es agilizar presupuestos y cobros desde el móvil, encaja bien."}}]}]</script>
 </head>
 <body>
 <div class="hero">
   <div class="wrap">
     <header class="top">
       <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f33"/><path d="M14 52V14L32 36L50 14V52" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/><circle cx="32" cy="40" r="8" fill="#f2b632"/><circle cx="32" cy="40" r="2.8" fill="#0b1f33"/></svg>Monzai</a>
-      <nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Principal"><a href="#beneficios">Ventajas</a><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#oficios">Oficios</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
       <a class="btn sm" href="https://app.monzai.es">Empieza gratis</a>
     </header>
     <div class="hero-grid">
@@ -249,6 +262,21 @@ footer a{color:var(--muted)}
 </div>
 
 <main>
+<section id="beneficios">
+  <div class="wrap">
+    <h2>Lo que ganas con Monzai</h2>
+    <p class="sub">Menos papeleo, más trabajo cobrado y la tranquilidad de saber cómo va tu negocio.</p>
+    <div class="gains">
+      <div class="gain"><b>Horas libres</b><p>Dictas el trabajo y el presupuesto sale hecho. Lo que antes era una tarde de ordenador se queda en minutos.</p></div>
+      <div class="gain"><b>Cobras antes</b><p>El cliente acepta con un enlace, pasa a factura con un toque y ves quién te debe, con el recordatorio ya escrito.</p></div>
+      <div class="gain"><b>Sabes si ganas dinero</b><p>Tu margen en cada presupuesto y lo que te queda en cada trabajo, con un aviso claro si pierdes dinero.</p></div>
+      <div class="gain"><b>Imagen profesional</b><p>Tu logo y presupuestos ordenados por capítulos (baño, cocina…). Tu cliente ve el total, nunca tus costes.</p></div>
+      <div class="gain"><b>Sin complicarte</b><p>Pocas pantallas y botones grandes. Y si te pierdes, el asistente «Ayuda IA» te explica el paso a paso.</p></div>
+      <div class="gain"><b>Sin ataduras</b><p>Sin permanencia, sin límite de presupuestos ni de facturas y precios claros desde 8,45 € + IVA al mes.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="como">
   <div class="wrap">
     <h2>De la visita a la obra al cobro, sin papeles</h2>
@@ -292,15 +320,30 @@ footer a{color:var(--muted)}
 
 <section id="funciones">
   <div class="wrap">
-    <h2>Todo el negocio en el móvil, sin menús de oficina</h2>
+    <h2>Todo lo que incluye Monzai, sin menús de oficina</h2>
+    <p class="sub">Un solo sitio para presupuestar, facturar, cobrar y controlar cada trabajo. Todo en todos los planes, solo cambian los usos de inteligencia artificial.</p>
     <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Presupuestos por voz</h3><p>Cuéntale el trabajo y salen las partidas con las cantidades y los precios de tu catálogo.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg><h3>Presupuestos por capítulos</h3><p>Agrupa por baño, cocina o salón con subtotales. Es opcional: si no lo necesitas, no lo ves.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Aceptación online</h3><p>Un enlace para que el cliente acepte o rechace desde su móvil, sin descargar nada.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>Facturas y rectificativas</h3><p>Numeración correlativa, facturas recurrentes y rectificativas con su propia serie.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V10M12 20V4M18 20v-7"/></svg><h3>Rentabilidad por trabajo</h3><p>Contratado, cobrado y gastado de cada trabajo, y lo que te queda. Aviso en rojo si pierdes dinero.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 19a2 2 0 0 0 4 0"/></svg><h3>Cobros por reclamar</h3><p>Ves quién te debe y cuánto. El recordatorio por WhatsApp sale escrito.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><h3>Escaneo de facturas</h3><p>Haz una foto a la factura del proveedor y Monzai lee proveedor, NIF, fecha e IVA.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Agenda de trabajos</h3><p>Agenda un trabajo desde un presupuesto aceptado y mira tu semana de un vistazo.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><h3>Ayuda IA dentro de la app</h3><p>Preguntas «¿cómo hago…?» y te responde paso a paso. Sin esperar a que te atienda nadie.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4-9 9H5v-4zM13 7l4 4"/></svg><h3>20 oficios con partidas de ejemplo</h3><p>Eliges tu oficio y recibes partidas para empezar. Las cambias por tus precios.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V10M12 20V4M18 20v-7"/></svg><h3>Impuestos y gestoría</h3><p>El resumen del trimestre y un archivo para tu gestor, con las cifras como orientación.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Tu catálogo y tu logo</h3><p>Partidas de ejemplo para tu oficio que cambias por las tuyas, y tu logo en cada presupuesto.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Tu catálogo y tu logo</h3><p>Tus tarifas y tu logo en cada presupuesto y factura, también en PDF.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="ai" id="oficios">
+  <div class="wrap">
+    <h2>Para el oficio que tú haces</h2>
+    <p class="sub">Si tu trabajo se presupuesta y se factura, Monzai te sirve. Elige el tuyo y verás partidas de ejemplo con precios orientativos.</p>
+    <div class="chips"><a href="/presupuestos-electricistas.html">Electricistas</a><a href="/presupuestos-fontaneros.html">Fontaneros</a><a href="/presupuestos-albaniles-reformas.html">Albañiles y reformas</a><a href="/presupuestos-pintores.html">Pintores</a><a href="/presupuestos-carpinteros.html">Carpinteros</a><a href="/presupuestos-talleres-mecanicos.html">Talleres mecánicos</a><a href="/presupuestos-climatizacion.html">Climatización</a><a href="/presupuestos-cerrajeros.html">Cerrajeros</a><a href="/presupuestos-jardineros.html">Jardineros</a><a href="/presupuestos-limpieza.html">Limpieza</a><a href="/presupuestos-cristaleros-ventanas.html">Cristaleros y ventanas</a><a href="/presupuestos-tejados-impermeabilizacion.html">Tejados e impermeabilización</a><a href="/presupuestos-soladores-alicatadores.html">Soladores y alicatadores</a><a href="/presupuestos-escayolistas-pladur.html">Escayolistas y pladur</a><a href="/presupuestos-herreros-soldadores.html">Herreros y soldadores</a><a href="/presupuestos-mudanzas.html">Mudanzas</a><a href="/presupuestos-electrodomesticos.html">Electrodomésticos</a><a href="/presupuestos-informaticos.html">Informáticos</a><a href="/presupuestos-piscinas.html">Piscinas</a><a href="/presupuestos-control-plagas.html">Control de plagas</a><a class="all" href="/oficios.html">Ver todos los oficios</a></div>
   </div>
 </section>
 
@@ -366,13 +409,16 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
+      <details><summary>¿Qué incluye Monzai?</summary><p>Presupuestos por voz o escritos, con capítulos si los necesitas; aceptación online del cliente; facturas y rectificativas; cobros pendientes con recordatorio; escaneo de facturas de proveedor; agenda de trabajos; rentabilidad por trabajo; resumen de impuestos y paquete para tu gestor; y un asistente de ayuda con inteligencia artificial dentro de la app.</p></details>
+      <details><summary>¿Cómo sé si gano dinero en cada trabajo?</summary><p>Cuando un cliente acepta un presupuesto, pulsas «Seguir la rentabilidad». Apuntas los gastos de ese trabajo y Monzai te muestra lo contratado, lo cobrado, lo gastado y lo que te queda, con un aviso si estás perdiendo dinero.</p></details>
+      <details><summary>¿Hay ayuda si me pierdo en la app?</summary><p>Sí. Dentro de la app hay un asistente con inteligencia artificial («Ayuda IA») al que preguntas cómo hacer algo y te responde paso a paso. Si no te sirve, puedes escribirnos a info@monzai.es.</p></details>
       <details><summary>¿Tengo que instalar algo?</summary><p>No. Monzai funciona en el navegador del móvil y del ordenador. Puedes añadirla a la pantalla de inicio para abrirla como una app.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>Durante la beta es gratis. Los precios previstos están más arriba, sin IVA (se suma el 21 %) y sin permanencia. Al lanzar habrá 14 días de prueba gratis (con tarjeta, sin cobro durante la prueba) y después cobro mensual automático, cancelable cuando quieras.</p></details>
       <details><summary>¿Las facturas valen para Hacienda?</summary><p>Monzai genera facturas con numeración correlativa y los datos que exige la ley. Estamos en beta y todavía no incorpora Veri*Factu, que será obligatorio para los programas de facturación antes del 6 de octubre de 2028 (Real Decreto-ley 43/2026, pendiente de convalidación). Las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada.</p></details>
       <details><summary>¿Puedo usar mis propios precios?</summary><p>Sí. Al crear la cuenta eliges tu oficio y la app te da partidas de ejemplo. Las cambias por las tuyas, y los presupuestos usan siempre tu catálogo.</p></details>
       <details><summary>¿Qué ve mi cliente?</summary><p>Un presupuesto con tu logo, los conceptos y el total, sin tus costes ni tu margen. Puede aceptarlo o rechazarlo con un toque.</p></details>
       <details><summary>¿Sirve para un taller mecánico?</summary><p>Sí, para presupuestos y facturas. Apuntas la matrícula, los kilómetros y el bastidor de cada vehículo, los añades a los presupuestos y facturas y ves el historial de cada coche o moto. No es un programa completo de gestión de taller: no controla el stock de recambios ni las órdenes de reparación. Si lo que necesitas es agilizar presupuestos y cobros desde el móvil, encaja bien.</p></details>
-      <details><summary>¿Para qué oficios sirve Monzai?</summary><p>Para autónomos de cualquier oficio: electricistas, fontaneros, albañiles y reformas, pintores, carpinteros, talleres de coches y motos y más. Al crear la cuenta eliges tu oficio y recibes partidas de ejemplo que adaptas a tus precios.</p></details>
+      <details><summary>¿Para qué oficios sirve Monzai?</summary><p>Para autónomos de unos 20 oficios: electricistas, fontaneros, albañiles y reformas, pintores, carpinteros, talleres de coches y motos, climatización, cerrajeros, jardineros, limpieza, cristaleros, tejados, soladores, escayolistas, herreros, mudanzas, electrodomésticos, informáticos, piscinas y control de plagas. Al crear la cuenta eliges tu oficio y recibes partidas de ejemplo que adaptas a tus precios.</p></details>
       <details><summary>¿Cómo hago un presupuesto con Monzai?</summary><p>Cuéntale el trabajo o pulsa Dictar, y Monzai propone las partidas con los precios de tu catálogo. Tú revisas el total y tu margen, lo guardas y lo envías al cliente por WhatsApp con un enlace.</p></details>
       <details><summary>¿Necesito tarjeta para empezar?</summary><p>No. Durante la beta no se pide tarjeta. Si algún día empezamos a cobrar, te avisaremos con antelación.</p></details>
     </div>
@@ -390,7 +436,7 @@ footer a{color:var(--muted)}
       <form id="f" novalidate>
         <label for="n">Tu nombre<input id="n" autocomplete="name" required></label>
         <label for="t">Nombre de tu negocio<input id="t" autocomplete="organization"></label>
-        <label for="k">Tu oficio<select id="k"><option>Electricista</option><option>Fontanero</option><option>Albañil y reformas</option><option>Pintor</option><option>Carpintero</option><option>Taller de coches</option><option>Taller de motos</option><option>Otro oficio</option></select></label>
+        <label for="k">Tu oficio<select id="k"><option>Electricista</option><option>Fontanero</option><option>Albañil y reformas</option><option>Pintor</option><option>Carpintero</option><option>Taller de coches</option><option>Taller de motos</option><option>Climatización o calefacción</option><option>Cerrajero</option><option>Jardinero</option><option>Limpieza</option><option>Cristalero o ventanas</option><option>Tejados e impermeabilización</option><option>Solador o alicatador</option><option>Escayolista o pladur</option><option>Herrero o soldador</option><option>Mudanzas</option><option>Reparación de electrodomésticos</option><option>Informático</option><option>Piscinas</option><option>Control de plagas</option><option>Otro oficio</option></select></label>
         <label for="p">Tu teléfono<input id="p" type="tel" autocomplete="tel" inputmode="tel"></label>
         <button class="btn" type="submit">Pedir ayuda para empezar</button>
         <p class="muted" id="err" role="alert" hidden></p>
