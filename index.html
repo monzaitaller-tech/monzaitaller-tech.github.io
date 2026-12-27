@@ -210,7 +210,20 @@ footer a{color:var(--muted)}
 .gain p{margin:0;color:var(--muted);font-size:1rem}
 #funciones .sub{color:var(--muted);max-width:42rem;margin:.9rem 0 0}
 #oficios .sub{color:var(--muted);max-width:40rem;margin:.9rem 0 0}
-.calc-band{padding:3.5rem 0;border-block:1px solid var(--line2);background:var(--panel)}
+.calc-top{display:block;text-align:center;background:var(--signal);color:var(--signal-fg);padding:.65rem 1rem;font-size:.98rem;text-decoration:none}
+.calc-top:hover,.calc-top:focus-visible{filter:brightness(1.07);text-decoration:underline}
+.calc-hero{margin-top:1.1rem}.calc-hero a{color:var(--signal);font-weight:600;text-decoration:none}.calc-hero a:hover{text-decoration:underline}
+.hc{grid-area:calc;background:var(--panel);border:2px solid var(--signal);border-radius:1.1rem;padding:1.5rem;display:flex;flex-direction:column;gap:.8rem}
+.hc h2{font-size:1.5rem;line-height:1.1}.hc>p{color:var(--muted);font-size:.95rem}
+.hc label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.95rem}.hc label small{font-weight:400;color:var(--muted)}
+.hc input{min-height:2.7rem;border-radius:.55rem;border:1.5px solid var(--line2);background:var(--bg2);color:var(--fg);padding:0 .8rem;font:600 1.05rem var(--f-body)}
+.hc input:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+.hc-out{background:var(--bg2);border-radius:.8rem;padding:1rem;display:flex;flex-direction:column}.hc-out span,.hc-out small{color:var(--muted);font-size:.9rem}.hc-out strong{font-size:2.6rem;line-height:1.1;color:var(--signal)}
+.hero-text{grid-area:text}.hero-grid .demo{grid-area:demo}
+.hero-grid{grid-template-columns:1fr 1.02fr;grid-template-areas:"text demo" "calc calc"}
+@media(min-width:96rem){.hero .wrap{max-width:100rem}.hero-grid{grid-template-columns:.8fr 1fr 1fr;grid-template-areas:"calc text demo"}}
+@media(max-width:58rem){.hero-grid{grid-template-areas:"text" "calc" "demo"}}
+@media(min-width:58.01rem) and (max-width:95.99rem){.hc{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1.5rem;align-items:end}.hc h2,.hc>p,.hc-out{grid-column:1/-1}.hc-out{flex-direction:row;align-items:baseline;gap:1rem;flex-wrap:wrap}.hc .btn{grid-column:1/-1}}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .chips a{border:1px solid var(--line2);border-radius:999px;padding:.5rem 1rem;color:var(--fg);text-decoration:none;font-size:.98rem;background:var(--panel)}
 .chips a:hover,.chips a:focus-visible{border-color:var(--signal);color:var(--signal)}
@@ -226,15 +239,25 @@ footer a{color:var(--muted)}
 </script>
 </head>
 <body>
+<a class="calc-top" href="/calculadora-hora.html"><b>Calculadora gratis:</b> ¿cuánto vale tu hora de trabajo? Calcúlala en 1 minuto &rsaquo;</a>
 <div class="hero">
   <div class="wrap">
     <header class="top">
       <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f33"/><path d="M14 52V14L32 36L50 14V52" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/><circle cx="32" cy="40" r="8" fill="#f2b632"/><circle cx="32" cy="40" r="2.8" fill="#0b1f33"/></svg>Monzai</a>
-      <nav aria-label="Principal"><a href="#beneficios">Ventajas</a><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#oficios">Oficios</a><a href="/calculadora-hora.html">Calculadora</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Principal"><a href="#beneficios">Ventajas</a><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#oficios">Oficios</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
       <a class="btn sm" href="https://app.monzai.es">Empieza gratis</a>
     </header>
     <div class="hero-grid">
-      <div>
+      <aside class="hc" id="calculadora" aria-label="Calculadora gratuita: cuánto vale tu hora">
+        <h2>¿Cuánto vale tu hora?</h2>
+        <p>Calculadora gratis, sin registrarte.</p>
+        <label>Gastos al mes <small>(cuota, furgoneta, seguros…)</small><input id="hc-g" type="number" inputmode="decimal" min="0" value="750"></label>
+        <label>Lo que quieres ganar al mes<input id="hc-s" type="number" inputmode="decimal" min="0" value="1800"></label>
+        <label>Horas que facturas a la semana<input id="hc-h" type="number" inputmode="decimal" min="1" value="25"></label>
+        <div class="hc-out"><span>Cobra como mínimo</span><strong id="hc-r">26 €/h</strong><small>sin IVA, orientativo</small></div>
+        <a class="btn" href="/calculadora-hora.html">Ver el cálculo completo</a>
+      </aside>
+      <div class="hero-text">
         <h1>Dicta el presupuesto. <em>Cobra antes.</em></h1>
         <p class="lead">Monzai es la app de presupuestos y facturas para autónomos de oficio. Conviertes una frase en un presupuesto con tus precios, tu cliente lo acepta con un enlace y tú controlas facturas y cobros desde el móvil.</p>
         <div class="cta">
@@ -242,6 +265,7 @@ footer a{color:var(--muted)}
           <a class="btn ghost" id="demo-link" href="#como" hidden>Ver la demo</a>
           <a class="btn ghost" href="#como">Ver cómo funciona</a>
         </div>
+        <p class="calc-hero"><a href="/calculadora-hora.html">Calculadora gratis: ¿cuánto vale tu hora? &rsaquo;</a></p>
         <ul class="facts"><li>Gratis durante la beta</li><li>Sin permanencia</li><li>Sin instalar nada</li></ul>
       </div>
       <div class="demo" id="demo" aria-label="Demostración: una frase dictada se convierte en presupuesto, el cliente lo acepta y se cobra">
@@ -343,14 +367,6 @@ footer a{color:var(--muted)}
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V10M12 20V4M18 20v-7"/></svg><h3>Impuestos y gestoría</h3><p>El resumen del trimestre y un archivo para tu gestor, con las cifras como orientación.</p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Tu catálogo y tu logo</h3><p>Tus tarifas y tu logo en cada presupuesto y factura, también en PDF.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="calc-band" id="calculadora">
-  <div class="wrap">
-    <h2>¿Cuánto vale tu hora de trabajo?</h2>
-    <p class="sub">Calcula en un minuto cuánto tienes que cobrar por hora para cubrir tu cuota, tus gastos y el sueldo que quieres ganar. Gratis y sin registrarte.</p>
-    <p style="margin-top:1.5rem"><a class="btn" href="/calculadora-hora.html">Calcular mi hora</a></p>
   </div>
 </section>
 
@@ -547,6 +563,12 @@ var CONFIG = {
 })();
 
 (function(){var u=navigator.userAgent,id=/iPhone|iPad|iPod/.test(u)?'inst-ios':/Android/.test(u)?'inst-android':'inst-pc',e=document.getElementById(id);if(e)e.classList.add('inst-hl');})();
+</script>
+<script>
+(function(){var g=document.getElementById('hc-g'),s=document.getElementById('hc-s'),h=document.getElementById('hc-h'),r=document.getElementById('hc-r');
+if(!g)return;function n(e){var v=parseFloat(String(e.value).replace(',','.'));return isFinite(v)&&v>0?v:0}
+function c(){var hh=n(h);if(!hh){r.textContent='—';return}var p=(n(g)+n(s))*12/(hh*48);r.textContent=Math.ceil(p).toLocaleString('es-ES')+' €/h'}
+[g,s,h].forEach(function(e){e.addEventListener('input',c)});c()})();
 </script>
 </body>
 </html>
