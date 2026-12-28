@@ -95,7 +95,7 @@ a{color:var(--teal)}
 .ribbon div{min-width:0}
 .ribbon b{display:block;font:700 1.15rem var(--f-display);color:var(--fg)}
 .ribbon span{color:var(--muted);font-size:.95rem}
-section{padding-block:6rem}
+section{padding-block:3.5rem}
 .sub{color:var(--muted);max-width:36rem;margin:1.1rem 0 0;font-size:1.1rem}
 /* cómo funciona */
 .how{display:grid;gap:5rem;margin-top:4rem}
@@ -106,6 +106,8 @@ section{padding-block:6rem}
 .step p{margin:0;color:var(--muted);max-width:30rem}
 .step .vis{display:flex;justify-content:center;min-width:0}
 .step .vis img{width:100%;max-width:17.5rem;height:auto;border-radius:1.8rem;border:7px solid #02070c;box-shadow:0 0 0 1.5px var(--line2),0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(47,179,201,.10)}
+@media(min-width:58.01rem){.how{grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.5rem}.step{grid-template-columns:1fr;gap:1.4rem;align-content:start}.step:nth-child(even) .txt{order:0}.step h3{font-size:1.35rem}.step .txt{min-height:10.5rem}.step .vis img{max-width:13.5rem}}
+@media(max-width:58rem){.step .vis img{max-width:12rem}.how{gap:2.2rem;margin-top:2.2rem}}
 /* IA */
 .ai{background:var(--bg2);border-block:1px solid var(--line)}
 .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
@@ -186,7 +188,7 @@ footer a{color:var(--muted)}
   .why{grid-template-columns:1fr}
   .step:nth-child(even) .txt{order:0}
   .how{gap:3.5rem}
-  section{padding-block:4rem}
+  section{padding-block:2.4rem}
 }
 @media (max-width:30rem){.lines li{font-size:.92rem}.say{font-size:.85rem}.tot strong{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -243,7 +245,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <header class="top">
       <a class="logo" href="#"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f33"/><path d="M14 52V14L32 36L50 14V52" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/><circle cx="32" cy="40" r="8" fill="#f2b632"/><circle cx="32" cy="40" r="2.8" fill="#0b1f33"/></svg>Monzai</a>
-      <nav aria-label="Principal"><a href="#beneficios">Ventajas</a><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#oficios">Oficios</a><a href="#por-que">Por qué Monzai</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Principal"><a href="#beneficios">Ventajas</a><a href="#como">Cómo funciona</a><a href="#ia">Inteligencia artificial</a><a href="#funciones">Funciones</a><a href="#oficios">Oficios</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
       <a class="btn sm" href="https://app.monzai.es">Empieza gratis</a>
     </header>
     <div class="hero-grid">
@@ -377,18 +379,6 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section class="ai" id="por-que">
-  <div class="wrap">
-    <h2>Por qué Monzai es mejor para un autónomo de oficio</h2>
-    <p class="sub">Hay programas de facturación para contables y apps de presupuestos con límites. Monzai está pensada para quien trabaja en obra o en taller.</p>
-    <div class="why">
-      <div><h3>Presupuestos y facturas sin límite</h3><p>Desde 8,45 € + IVA al mes haces todos los presupuestos y facturas que necesites, en la misma app.</p><small><b>Lo habitual:</b> las apps de presupuestos baratas limitan los presupuestos al mes, y en algunas las facturas solo vienen en el plan caro.</small></div>
-      <div><h3>Hecha para tu oficio, no para un contable</h3><p>Pocas pantallas, botones grandes y partidas de ejemplo de tu oficio. Se aprende en una tarde.</p><small><b>Lo habitual:</b> programas de contabilidad con decenas de menús que no vas a usar.</small></div>
-      <div><h3>Del presupuesto al cobro en un solo sitio</h3><p>El cliente acepta con un enlace, pasa a factura con un toque y ves quién te debe, con el recordatorio escrito.</p><small><b>Lo habitual:</b> presupuestar en una herramienta, facturar en otra y perseguir cobros por tu cuenta.</small></div>
-      <div><h3>IA que propone, tú decides</h3><p>Dictas el presupuesto y escaneas facturas de proveedor. Usa los precios de tu catálogo y nunca inventa uno.</p><small><b>Lo habitual:</b> escribir cada partida a mano, o dejar que una IA invente precios sin que lo notes.</small></div>
-    </div>
-  </div>
-</section>
 
 <section class="paper" id="precios">
   <div class="wrap">
