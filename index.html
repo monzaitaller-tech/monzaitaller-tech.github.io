@@ -232,6 +232,10 @@ footer a{color:var(--muted)}
 @media(min-width:96rem){.hero .wrap{max-width:100rem}.hero-grid{grid-template-columns:.75fr .75fr 1fr 1fr;gap:2rem;grid-template-areas:"calc alba text demo"}.alba-card{flex-direction:column}.alba-card .ac-media{width:100%}}
 @media(max-width:58rem){.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "alba" "calc" "demo"}.alba-card{flex-direction:column}.alba-card .ac-media{width:100%;max-width:26rem;margin:0 auto}}
 @media(min-width:58.01rem) and (max-width:95.99rem){.hc{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1.5rem;align-items:end}.hc h2,.hc>p,.hc-out{grid-column:1/-1}.hc-out{flex-direction:row;align-items:baseline;gap:1rem;flex-wrap:wrap}.hc .btn{grid-column:1/-1}}
+/* Alba arriba del todo, con más protagonismo; debajo calculadora, demo y texto */
+@media(min-width:58.01rem){.hero .wrap{max-width:84rem}.hero-grid{grid-template-columns:1fr 1.15fr 1fr;gap:2rem;align-items:start;grid-template-areas:"alba alba alba" "calc demo text"}.alba-card{flex-direction:row;align-items:stretch}.alba-card .ac-media{width:min(34%,26rem);flex:none}.ac-body{padding:2rem 2.6rem;justify-content:center;gap:.8rem}.ac-body h2{font-size:2.5rem}.ac-body p{font-size:1.12rem}.ac-body .ac-q{font-size:1.25rem}.hc{display:flex;flex-direction:column;gap:.8rem;align-items:stretch}.hc-out{flex-direction:column;align-items:flex-start}.hc .btn{align-self:stretch;text-align:center}.hero-text h1{font-size:clamp(2rem,2.8vw,2.7rem)}.hero p.lead{font-size:1.02rem;margin:1rem 0 1.4rem}}
+@media(min-width:58.01rem) and (max-width:75rem){.hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:"alba alba" "text text" "calc demo"}.hero-text h1{font-size:clamp(2.2rem,5vw,3rem)}}
+@media(max-width:58rem){.hero-grid{grid-template-areas:"alba" "text" "calc" "demo"}}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .chips a{border:1px solid var(--line2);border-radius:999px;padding:.5rem 1rem;color:var(--fg);text-decoration:none;font-size:.98rem;background:var(--panel)}
 .chips a:hover,.chips a:focus-visible{border-color:var(--signal);color:var(--signal)}
@@ -562,6 +566,6 @@ if(!g)return;function n(e){var v=parseFloat(String(e.value).replace(',','.'));re
 function c(){var hh=n(h);if(!hh){r.textContent='—';return}var p=(n(g)+n(s))*12/(hh*48);r.textContent=Math.ceil(p).toLocaleString('es-ES')+' €/h'}
 [g,s,h].forEach(function(e){e.addEventListener('input',c)});c()})();
 </script>
-<script src="/alba-web2.js?v=4" defer></script>
+<script src="/alba-web2.js?v=5" defer></script>
 </body>
 </html>
