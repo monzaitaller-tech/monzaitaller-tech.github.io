@@ -117,7 +117,8 @@
     yes.addEventListener('click', function () { openPanel(true); }); no.addEventListener('click', function () { pop.remove(); pop = null; });
     o.appendChild(yes); o.appendChild(no); pop.appendChild(o); root.appendChild(pop);
   }
-  function bubble(text, who) { var b = el('div', 'alba-b ' + who, text); msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; return b; }
+  var wantAnchor = false, anchorEl = null;
+  function bubble(text, who) { var b = el('div', 'alba-b ' + who, text); if (wantAnchor && !anchorEl) anchorEl = b; msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; return b; }
   var lastK = '';
   function options(keys, extra, more) {
     var o = el('div', 'alba-o');
@@ -132,7 +133,8 @@
     });
     o.appendChild(mb);
     msgs.appendChild(o); msgs.scrollTop = msgs.scrollHeight;
-    if (curV && curV.isConnected) msgs.scrollTop += curV.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 8;
+    if (anchorEl && anchorEl.isConnected) msgs.scrollTop += anchorEl.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 6;
+    wantAnchor = false; anchorEl = null;
   }
   var curV = null;
   function vid(k) { if (VID[k]) clip(VID[k], T[k].q, k); }
@@ -156,6 +158,7 @@
   }
   function ctaLink() { var a = el('a', 'cta', 'Probar 14 días gratis'); a.href = APP; a.addEventListener('click', function () { ev('Alba CTA'); }); return a; }
   function say(k, fromBtn) {
+    wantAnchor = true; anchorEl = null;
     var t = T[k]; lastK = k; if (fromBtn) bubble(t.q, 'me'); ev('Alba ' + k); vid(k);
     t.a.forEach(function (p) { bubble(p, 'bot'); });
     var extra = [];
@@ -167,7 +170,7 @@
     options(MENU.filter(function (x) { return x !== k; }), extra);
   }
   function free(text) {
-    text = text.trim(); if (!text) return; bubble(text, 'me');
+    text = text.trim(); if (!text) return; wantAnchor = true; anchorEl = null; bubble(text, 'me');
     var n = text.toLowerCase();
     if (/^(muchas )?(gracias|vale|ok|perfecto|genial)[\s.!]*$/.test(n)) { clip('w12', 'de nada'); bubble('¡De nada! Aquí estoy para lo que necesites.', 'bot'); return options(MENU, [ctaLink()]); }
     if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches)\b/.test(n)) { bubble('¡Hola! Encantada de ayudarte. ¿Qué te gustaría saber?', 'bot'); return options(MENU); }
