@@ -44,7 +44,8 @@
     '.alba-n{padding:0 14px 10px;font-size:12px;color:#8fa7b8;background:#08141f}.alba-n a{color:#8fa7b8}' +
     '.alba-pop{position:absolute;right:0;bottom:76px;width:min(320px,calc(100vw - 32px));background:#0c1b29;border:1px solid #26465f;border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.55)}.alba-pop p{margin:0 0 10px}.alba-pop .alba-x{position:absolute;top:2px;right:2px;font-size:22px}' +
     '@media (max-width:560px){.alba-l .tag{display:none}.alba-w{right:12px;bottom:12px}.alba-p{height:min(78vh,620px)}}' +
-    '@media print{.alba-w{display:none}}';
+    '@media print{.alba-w{display:none}}'; 
+  css += '.alba-snd{border:2px solid #f2b632;background:transparent;color:#f2b632;border-radius:999px;padding:.55rem 1rem;font:700 .95rem/1.2 inherit;cursor:pointer}.alba-snd:hover{background:#f2b632;color:#1b1400}.alba-snd:focus-visible{outline:3px solid #f2b632;outline-offset:2px}.alba-snd[hidden]{display:none}@media (prefers-reduced-motion:no-preference){.alba-snd.pulse{animation:albaPulse 1.6s ease-in-out infinite}}@keyframes albaPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,182,50,.55)}50%{box-shadow:0 0 0 10px rgba(242,182,50,0)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var root = document.createElement('div'); root.className = 'alba-w'; root.setAttribute('role', 'region'); root.setAttribute('aria-label', 'Alba, asistente virtual de Monzai');
@@ -122,7 +123,24 @@
   }
   function closePanel() { if (!panel) return; panel.remove(); panel = null; started = false; launcher(); var l = root.querySelector('.alba-l'); if (l) l.focus(); }
 
+  /* Saludo con voz: se reproduce el archivo /audio/saludo.mp3 si existe. Los navegadores solo dejan sonar solos si la persona ya ha interactuado con la web; si no, queda un botón bien visible. */
+  function initVoice() {
+    var card = document.getElementById('alba-card'); var box = card && card.querySelector('.ac-btns'); if (!box) return;
+    var au = new Audio('/audio/saludo.mp3'); au.preload = 'auto';
+    var btn = el('button', 'alba-snd', ''); btn.type = 'button'; btn.hidden = true;
+    var label = function () { btn.textContent = au.paused ? '🔊 Escuchar a Alba' : '⏸ Pausar'; btn.setAttribute('aria-label', au.paused ? 'Escuchar el saludo de Alba' : 'Pausar el saludo de Alba'); };
+    btn.addEventListener('click', function () { btn.classList.remove('pulse'); if (au.paused) { au.currentTime = au.ended ? 0 : au.currentTime; au.play().catch(function () {}); ev('Alba voz'); } else au.pause(); });
+    ['play', 'pause', 'ended'].forEach(function (n) { au.addEventListener(n, label); });
+    au.addEventListener('canplaythrough', function () {
+      if (!btn.hidden) return; btn.hidden = false; label();
+      if (store.get('alba_voz')) return; store.set('alba_voz', '1');
+      var pr = au.play(); if (pr && pr.then) pr.then(function () { ev('Alba voz auto'); }).catch(function () { btn.classList.add('pulse'); });
+    });
+    au.addEventListener('error', function () { btn.hidden = true; });
+    box.appendChild(btn);
+  }
   launcher();
+  initVoice();
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-alba-open]')) { ev('Alba tarjeta'); openPanel(true); } });
   if (!document.getElementById('alba-card')) setTimeout(showPop, 6000);
 })();
