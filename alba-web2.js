@@ -13,15 +13,18 @@
     precios: { q: '¿Cuánto cuesta?', a: ['Tres planes, sin permanencia y con presupuestos y facturas ilimitados en todos:', '• Básico: 8,45 € al mes\n• Profesional: 17,90 € al mes (el más elegido)\n• Premium: 34,50 € al mes', 'Precios sin IVA (se suma el 21 %). Cambian los usos de IA y las herramientas para tu gestor.', 'Empiezas con 14 días gratis: se pide una tarjeta, pero no se cobra nada durante la prueba. Puedes cancelar cuando quieras.'], link: ['Ver los planes', '#precios'] },
     empezar: { q: 'Quiero empezar', a: ['¡Qué ilusión! Te acompaño en la inscripción, es muy rápida:', '1. Pulsa «Prueba 14 días gratis».\n2. Crea tu cuenta con tu correo y una contraseña de 10 caracteres o más, y confirma el correo.\n3. Elige tu oficio y crea tu empresa. Verás tarifas de ejemplo para cambiar por las tuyas.\n4. Para empezar la prueba se pide una tarjeta. No se cobra nada durante los 14 días y te avisamos por correo antes de que termine.\n5. Haz tu primer presupuesto dictándolo.', 'Si te atascas en cualquier paso, escríbenos a ' + MAIL + '.'], cta: true },
     hora: { q: 'Calcular cuánto vale mi hora', a: ['Tengo una calculadora gratis, sin registrarte: pones tus gastos, lo que quieres ganar y las horas que facturas, y te dice cuánto cobrar como mínimo por hora.'], link: ['Abrir la calculadora', '/calculadora-hora.html'] },
+    prueba: { q: '¿Cómo funciona la prueba gratis?', a: ['Para empezar la prueba se pide una tarjeta, pero no se cobra nada durante los 14 días.', 'Te avisamos por correo antes de que termine, y puedes cancelar cuando quieras.'], cta: true },
     legal: { q: '¿Las facturas valen para Hacienda?', a: ['Monzai genera facturas con numeración correlativa y los datos que exige la ley, y el registro de facturación con su código QR (Veri*Factu).', 'Por ahora no envía las facturas a la AEAT. Y las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada.'] },
     persona: { q: 'Hablar con una persona', a: ['Claro. Escríbenos a ' + MAIL + ' y te contesta una persona del equipo.'], mail: true }
   };
-  var MENU = ['que', 'ventajas', 'oficios', 'precios', 'empezar', 'hora', 'persona'];
+  var MENU = ['que', 'ventajas', 'oficios', 'precios', 'prueba', 'empezar', 'hora', 'persona'];
+  var VID = { que: 'w02', ventajas: 'w03', oficios: 'w04', precios: 'w05', prueba: 'w06', empezar: 'w07', hora: 'w08' };
   var KEYS = [
     ['persona', /persona|humano|hablar con|contact|telefono|tel[eé]fono|email|correo|whatsapp/],
     ['legal', /hacienda|verifactu|veri\*?factu|aeat|v[aá]lid|legal|ley/],
     ['hora', /calculadora|cu[aá]nto vale mi hora|valor.*hora|hora.*cobrar/],
-    ['precios', /precio|cuesta|cu[aá]nto|plan(es)?\b|pagar|tarifa|barat|gratis|prueba|tarjeta|permanencia|cancelar/],
+    ['prueba', /prueba|tarjeta|14 d[ií]as|gratis|gratuit/],
+    ['precios', /precio|cuesta|cu[aá]nto|plan(es)?\b|pagar|tarifa|barat|permanencia|cancelar/],
     ['empezar', /empez|inscri|regist|crear.*cuenta|cuenta|dar.*alta|probar|comenzar|iniciar|entrar/],
     ['oficios', /oficio|electric|fontan|alba[ñn]il|pintor|carpint|taller|mec[aá]nic|cerraj|jardin|limpiez|cristal|mudanza|inform[aá]tic|piscina|plagas|climatiz|tejad|solador|escayol|herrer|electrodom/],
     ['ventajas', /ventaja|benefici|ganar|ahorr|por qu[eé]|para qu[eé] me|me sirve|interesa/],
@@ -44,6 +47,7 @@
     '.alba-n{padding:0 14px 10px;font-size:12px;color:#8fa7b8;background:#08141f}.alba-n a{color:#8fa7b8}' +
     '.alba-pop{position:absolute;right:0;bottom:76px;width:min(320px,calc(100vw - 32px));background:#0c1b29;border:1px solid #26465f;border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.55)}.alba-pop p{margin:0 0 10px}.alba-pop .alba-x{position:absolute;top:2px;right:2px;font-size:22px}' +
     '@media (max-width:560px){.alba-l .tag{display:none}.alba-w{right:12px;bottom:12px}.alba-p{height:min(78vh,620px)}}' +
+    '.alba-v{display:block;width:190px;max-width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;background:#000;cursor:pointer;align-self:flex-start;border:1px solid #1a3144}' +
     '@media print{.alba-w{display:none}}'; 
   css += '.alba-snd{border:2px solid #f2b632;background:transparent;color:#f2b632;border-radius:999px;padding:.55rem 1rem;font:700 .95rem/1.2 inherit;cursor:pointer}.alba-snd:hover{background:#f2b632;color:#1b1400}.alba-snd:focus-visible{outline:3px solid #f2b632;outline-offset:2px}.alba-snd[hidden]{display:none}@media (prefers-reduced-motion:no-preference){.alba-snd.pulse{animation:albaPulse 1.6s ease-in-out infinite}}@keyframes albaPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,182,50,.55)}50%{box-shadow:0 0 0 10px rgba(242,182,50,0)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -77,10 +81,21 @@
     (extra || []).forEach(function (x) { o.appendChild(x); });
     keys.forEach(function (k) { var b = el('button', '', T[k].q); b.type = 'button'; b.addEventListener('click', function () { o.remove(); say(k, true); }); o.appendChild(b); });
     msgs.appendChild(o); msgs.scrollTop = msgs.scrollHeight;
+    if (curV && curV.isConnected) msgs.scrollTop += curV.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 8;
+  }
+  var curV = null;
+  function vid(k) {
+    if (!VID[k]) return;
+    try { var old = msgs.querySelectorAll('video'); for (var i = 0; i < old.length; i++) old[i].pause(); } catch (e) {}
+    var v = el('video', 'alba-v'); v.src = '/video/' + VID[k] + '.mp4'; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-label', 'Alba responde: ' + T[k].q);
+    v.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
+    v.addEventListener('error', function () { v.remove(); });
+    msgs.appendChild(v); curV = v; msgs.scrollTop = msgs.scrollHeight;
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); ev('Alba video ' + k);
   }
   function ctaLink() { var a = el('a', 'cta', 'Probar 14 días gratis'); a.href = APP; a.addEventListener('click', function () { ev('Alba CTA'); }); return a; }
   function say(k, fromBtn) {
-    var t = T[k]; if (fromBtn) bubble(t.q, 'me'); ev('Alba ' + k);
+    var t = T[k]; if (fromBtn) bubble(t.q, 'me'); ev('Alba ' + k); vid(k);
     t.a.forEach(function (p) { bubble(p, 'bot'); });
     var extra = [];
     if (t.cta) extra.push(ctaLink());
@@ -95,7 +110,7 @@
     var n = text.toLowerCase();
     if (/^(gracias|vale|ok|perfecto|genial)\b/.test(n)) { bubble('¡De nada! Aquí estoy para lo que necesites.', 'bot'); return options(MENU, [ctaLink()]); }
     if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches)\b/.test(n)) { bubble('¡Hola! Encantada de ayudarte. ¿Qué te gustaría saber?', 'bot'); return options(MENU); }
-    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(n)) { var t = T[KEYS[i][0]]; ev('Alba ' + KEYS[i][0]); t.a.forEach(function (p) { bubble(p, 'bot'); }); var ex = []; if (t.cta) ex.push(ctaLink()); if (t.link) { var l = el('a', '', t.link[0]); l.href = t.link[1]; ex.push(l); } if (t.mail) { var mm = el('a', 'cta', 'Escribir a ' + MAIL); mm.href = 'mailto:' + MAIL; ex.push(mm); } return options(MENU.filter(function (x) { return x !== KEYS[i][0]; }), ex); }
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(n)) { var t = T[KEYS[i][0]]; ev('Alba ' + KEYS[i][0]); vid(KEYS[i][0]); t.a.forEach(function (p) { bubble(p, 'bot'); }); var ex = []; if (t.cta) ex.push(ctaLink()); if (t.link) { var l = el('a', '', t.link[0]); l.href = t.link[1]; ex.push(l); } if (t.mail) { var mm = el('a', 'cta', 'Escribir a ' + MAIL); mm.href = 'mailto:' + MAIL; ex.push(mm); } return options(MENU.filter(function (x) { return x !== KEYS[i][0]; }), ex); }
     bubble('Eso no lo tengo preparado, perdona: soy una asistente virtual con respuestas fijas. Elige una opción o escríbenos a ' + MAIL + ' y te contesta una persona.', 'bot'); options(MENU);
   }
   function openPanel(startTour) {
