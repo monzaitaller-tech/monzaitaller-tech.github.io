@@ -137,6 +137,11 @@
   var curV = null;
   function vid(k) { if (VID[k]) clip(VID[k], T[k].q, k); }
   function clip(file, label, k) {
+    var big = document.getElementById('alba-video');
+    if (big && big.closest && big.closest('#alba-card')) {
+      big.poster = '/img/alba-reposo.jpg'; big.src = '/video/' + file + '.mp4'; big.setAttribute('aria-label', 'Alba responde: ' + label); big.muted = false;
+      var pb = big.play(); if (pb && pb.catch) pb.catch(function () {}); ev('Alba video ' + (k || file)); return;
+    }
     try { var old = msgs.querySelectorAll('video'); for (var i = 0; i < old.length; i++) old[i].pause(); var hv = document.getElementById('alba-video'); if (hv && !hv.paused) { hv.pause(); hv.dispatchEvent(new Event('ended')); } } catch (e) {}
     var v = el('video', 'alba-v'); v.src = '/video/' + file + '.mp4'; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-label', 'Alba responde: ' + label);
     v.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
@@ -201,6 +206,7 @@
   }
   function closePanel() {
     if (!panel) return; panel.remove(); panel = null; started = false;
+    var bv = document.getElementById('alba-video'); if (bv && bv.getAttribute('src') !== '/alba-saludo.mp4') { bv.pause(); bv.poster = '/img/alba-saludo-poster.jpg'; bv.src = '/alba-saludo.mp4'; bv.dispatchEvent(new Event('ended')); }
     if (inl) { var cb = document.querySelector('#alba-card .ac-body'); if (cb) { cb.classList.remove('chat'); var c = cb.querySelector('.alba-cta'); if (c) c.remove(); } inl = false; }
     launcher(); var l = root.querySelector('.alba-l'); if (l) l.focus();
   }
