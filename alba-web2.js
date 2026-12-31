@@ -28,13 +28,20 @@
     cancelar: { q: "¿Puedo cancelar cuando quiera?", a: ["Sí, cuando quieras y sin permanencia. Cancelas desde Gestionar suscripción y sigues usando Monzai hasta el final del periodo que ya has pagado."] },
     finprueba: { q: "¿Qué pasa cuando acaba la prueba?", a: ["Te avisamos por correo antes de que termine. Si no cancelas, empieza el plan que hayas elegido. Si cancelas antes, no pagas nada."] },
     pagos: { q: "¿Es seguro pagar? ¿Guardáis mi tarjeta?", a: ["Los pagos los gestiona Stripe, una plataforma de pagos muy conocida. Monzai no guarda los datos de tu tarjeta."] },
+    datos: { q: "¿Qué pasa con mis datos?", a: ["Tus datos son tuyos. Puedes descargarlos cuando quieras, y también borrar tu empresa o tu cuenta desde Mi empresa. Si quieres saber más, lee nuestra política de privacidad o escríbenos."] },
+    usuarios: { q: "¿Pueden usarla varios empleados?", a: ["Por ahora, cada cuenta es para una persona. Si tienes más de una empresa, puedes cambiar de una a otra desde la parte de arriba de la app."] },
+    espana: { q: "¿Es solo para España?", a: ["Monzai está pensada para autónomos de España: facturas con IVA español, en castellano, y pensadas para tu gestor."] },
+    informatica: { q: "¿Hace falta saber de informática?", a: ["Nada de informática. Si sabes mandar un WhatsApp, sabes usar Monzai: cuentas el trabajo, revisas y envías."] },
+    quien: { q: "¿Eres una persona?", a: ["No, soy Alba, la asistente virtual de Monzai. No soy una persona, pero te ayudo con tus dudas, y si prefieres hablar con alguien del equipo, escríbenos a info@monzai.es."] },
+    conta: { q: "¿Hace contabilidad?", a: ["Monzai no hace contabilidad completa. Es para presupuestos, facturas, cobros y ver con claridad cómo va tu negocio. La contabilidad la sigue llevando tu gestor."] },
     legal: { q: '¿Las facturas valen para Hacienda?', a: ['Monzai genera facturas con numeración correlativa y los datos que exige la ley, y el registro de facturación con su código QR (Veri*Factu).', 'Por ahora no envía las facturas a la AEAT. Y las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada.'] },
     persona: { q: 'Hablar con una persona', a: ['Claro. Escríbenos a ' + MAIL + ' y te contesta una persona del equipo.'], mail: true }
   };
   var MENU = ['que', 'ventajas', 'oficios', 'precios', 'prueba', 'empezar', 'hora', 'persona'];
-  var MORE = ['instalar', 'dictado', 'mistarifas', 'acepta', 'factura', 'cobros', 'rentab', 'escanear', 'talleres', 'gestor', 'limites', 'cancelar', 'finprueba', 'pagos', 'legal'];
-  var VID = { que: 'w02', ventajas: 'w03', oficios: 'w04', precios: 'w05', prueba: 'w06', empezar: 'w07', hora: 'w08', legal: 'w09', persona: 'w10', instalar: 'w14', dictado: 'w15', mistarifas: 'w16', acepta: 'w17', factura: 'w18', cobros: 'w19', rentab: 'w20', escanear: 'w21', talleres: 'w22', gestor: 'w23', limites: 'w24', cancelar: 'w25', finprueba: 'w26', pagos: 'w27' };
+  var MORE = ['instalar', 'dictado', 'mistarifas', 'acepta', 'factura', 'cobros', 'rentab', 'escanear', 'talleres', 'gestor', 'limites', 'cancelar', 'finprueba', 'pagos', 'datos', 'usuarios', 'espana', 'informatica', 'quien', 'conta', 'legal'];
+  var VID = { que: 'w02', ventajas: 'w03', oficios: 'w04', precios: 'w05', prueba: 'w06', empezar: 'w07', hora: 'w08', legal: 'w09', persona: 'w10', instalar: 'w14', dictado: 'w15', mistarifas: 'w16', acepta: 'w17', factura: 'w18', cobros: 'w19', rentab: 'w20', escanear: 'w21', talleres: 'w22', gestor: 'w23', limites: 'w24', cancelar: 'w25', finprueba: 'w26', pagos: 'w27', datos: 'w28', usuarios: 'w29', espana: 'w30', informatica: 'w31', quien: 'w32', conta: 'w33' };
   var KEYS = [
+    ['quien', /eres (una )?(persona|humana|real|robot|ia)|qui[eé]n eres|eres real/],
     ['persona', /persona|humano|hablar con|contact|telefono|tel[eé]fono|email|correo|whatsapp/],
     ['legal', /hacienda|verifactu|veri\*?factu|aeat|v[aá]lid|legal|ley/],
     ['hora', /calculadora|cu[aá]nto vale mi hora|valor.*hora|hora.*cobrar/],
@@ -52,6 +59,11 @@
     ['gestor', /gestor|asesor|contable|trimestre|impuesto/],
     ['limites', /l[ií]mite|ilimitad|cu[aá]ntos presupuestos/],
     ['instalar', /instal|descarg|app store|play store|navegador|tablet|ordenador|m[oó]vil/],
+    ['datos', /mis datos|datos personales|privacidad|rgpd|protecci[oó]n de datos|borrar.{0,10}(cuenta|datos)/],
+    ['usuarios', /usuario|empleado|socio|trabajador|varias personas|equipo de trabajo/],
+    ['espana', /espa[nñ]a|extranjero|otro pa[ií]s|latinoam|m[eé]xico|argentina/],
+    ['informatica', /inform[aá]tica|dif[ií]cil|complicad|aprender|no s[eé] usar/],
+    ['conta', /contabilidad|contable completa|libro de/],
     ['prueba', /prueba|tarjeta|14 d[ií]as|gratis|gratuit/],
     ['precios', /precio|cuesta|cu[aá]nto|plan(es)?\b|pagar|tarifa|barat|permanencia|cancelar/],
     ['empezar', /empez|inscri|regist|crear.*cuenta|cuenta|dar.*alta|probar|comenzar|iniciar|entrar/],
@@ -76,6 +88,7 @@
     '.alba-n{padding:0 14px 10px;font-size:12px;color:#8fa7b8;background:#08141f}.alba-n a{color:#8fa7b8}' +
     '.alba-pop{position:absolute;right:0;bottom:76px;width:min(320px,calc(100vw - 32px));background:#0c1b29;border:1px solid #26465f;border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.55)}.alba-pop p{margin:0 0 10px}.alba-pop .alba-x{position:absolute;top:2px;right:2px;font-size:22px}' +
     '@media (max-width:560px){.alba-l .tag{display:none}.alba-w{right:12px;bottom:12px}.alba-p{height:min(78vh,620px)}}' +
+    '.alba-p.inl{position:static;flex:1;min-height:26rem;width:100%;height:auto;box-shadow:none;border-radius:14px;font:400 15px/1.5 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8f0f5}.alba-p.inl *{box-sizing:border-box}.alba-p.inl .alba-m{min-height:0}.ac-body.chat{padding:1rem 1.2rem;gap:.7rem;justify-content:flex-start}.ac-body.chat>:not(.alba-p):not(.alba-cta){display:none}.alba-cta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}@media (max-width:58rem){.alba-p.inl{height:30rem;flex:none}}' +
     '.alba-o .more{border-style:dashed}.alba-v{display:block;width:190px;max-width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;background:#000;cursor:pointer;align-self:flex-start;border:1px solid #1a3144}' +
     '@media print{.alba-w{display:none}}'; 
   css += '.alba-snd{border:2px solid #f2b632;background:transparent;color:#f2b632;border-radius:999px;padding:.55rem 1rem;font:700 .95rem/1.2 inherit;cursor:pointer}.alba-snd:hover{background:#f2b632;color:#1b1400}.alba-snd:focus-visible{outline:3px solid #f2b632;outline-offset:2px}.alba-snd[hidden]{display:none}@media (prefers-reduced-motion:no-preference){.alba-snd.pulse{animation:albaPulse 1.6s ease-in-out infinite}}@keyframes albaPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,182,50,.55)}50%{box-shadow:0 0 0 10px rgba(242,182,50,0)}}';
@@ -83,7 +96,7 @@
 
   var root = document.createElement('div'); root.className = 'alba-w'; root.setAttribute('role', 'region'); root.setAttribute('aria-label', 'Alba, asistente virtual de Monzai');
   document.body.appendChild(root);
-  var panel = null, msgs = null, input = null, started = false, pop = null;
+  var panel = null, msgs = null, input = null, started = false, pop = null, inl = false;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function launcher() {
@@ -124,7 +137,7 @@
   var curV = null;
   function vid(k) { if (VID[k]) clip(VID[k], T[k].q, k); }
   function clip(file, label, k) {
-    try { var old = msgs.querySelectorAll('video'); for (var i = 0; i < old.length; i++) old[i].pause(); } catch (e) {}
+    try { var old = msgs.querySelectorAll('video'); for (var i = 0; i < old.length; i++) old[i].pause(); var hv = document.getElementById('alba-video'); if (hv && !hv.paused) { hv.pause(); hv.dispatchEvent(new Event('ended')); } } catch (e) {}
     var v = el('video', 'alba-v'); v.src = '/video/' + file + '.mp4'; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-label', 'Alba responde: ' + label);
     v.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
     v.addEventListener('error', function () { v.remove(); });
@@ -160,7 +173,8 @@
     if (pop) { pop.remove(); pop = null; }
     if (panel) return; ev('Alba abierta');
     root.textContent = '';
-    panel = el('div', 'alba-p'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false'); panel.setAttribute('aria-label', 'Chat con Alba, asistente virtual');
+    var card = document.getElementById('alba-card'), cbody = card && card.querySelector('.ac-body'); inl = !!cbody;
+    panel = el('div', 'alba-p' + (inl ? ' inl' : '')); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false'); panel.setAttribute('aria-label', 'Chat con Alba, asistente virtual');
     var h = el('div', 'alba-h'); var im = el('img'); im.src = FOTO; im.alt = ''; im.width = 42; im.height = 42; h.appendChild(im);
     var w = el('div'); w.appendChild(el('b', '', 'Alba')); w.appendChild(el('small', '', 'Secretaria virtual de Monzai')); h.appendChild(w);
     var x = el('button', 'alba-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el chat'); x.addEventListener('click', closePanel); h.appendChild(x);
@@ -169,7 +183,13 @@
     var s = el('button', '', 'Enviar'); s.type = 'submit'; f.appendChild(input); f.appendChild(s);
     f.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; free(v); });
     var n = el('div', 'alba-n'); n.appendChild(document.createTextNode('Soy una asistente virtual con respuestas preparadas, no una persona. ')); var pa = el('a', '', 'Privacidad'); pa.href = '/privacidad.html'; n.appendChild(pa);
-    panel.appendChild(h); panel.appendChild(msgs); panel.appendChild(f); panel.appendChild(n); root.appendChild(panel);
+    panel.appendChild(h); panel.appendChild(msgs); panel.appendChild(f); panel.appendChild(n);
+    if (inl) {
+      cbody.classList.add('chat'); cbody.appendChild(panel);
+      var cta = el('div', 'alba-cta'); cta.className = 'alba-cta ac-btns'; var pr = el('a', 'btn', 'Prueba 14 días gratis'); pr.href = APP; pr.addEventListener('click', function () { ev('Alba CTA'); }); cta.appendChild(pr); cbody.appendChild(cta);
+      var vv = document.getElementById('alba-video'); if (vv && !vv.paused) { vv.pause(); vv.dispatchEvent(new Event('ended')); }
+      try { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    } else root.appendChild(panel);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
     if (!started) {
       started = true;
@@ -179,7 +199,11 @@
     } 
     input.focus();
   }
-  function closePanel() { if (!panel) return; panel.remove(); panel = null; started = false; launcher(); var l = root.querySelector('.alba-l'); if (l) l.focus(); }
+  function closePanel() {
+    if (!panel) return; panel.remove(); panel = null; started = false;
+    if (inl) { var cb = document.querySelector('#alba-card .ac-body'); if (cb) { cb.classList.remove('chat'); var c = cb.querySelector('.alba-cta'); if (c) c.remove(); } inl = false; }
+    launcher(); var l = root.querySelector('.alba-l'); if (l) l.focus();
+  }
 
   /* Vídeo de bienvenida de Alba: empieza solo (sin sonido, porque los navegadores no dejan sonar solos); un aviso pequeño activa el sonido y reinicia el saludo. */
   function initVoice() {
