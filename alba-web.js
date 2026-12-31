@@ -123,21 +123,19 @@
   }
   function closePanel() { if (!panel) return; panel.remove(); panel = null; started = false; launcher(); var l = root.querySelector('.alba-l'); if (l) l.focus(); }
 
-  /* Saludo con voz: se reproduce el archivo /audio/saludo.mp3 si existe. Los navegadores solo dejan sonar solos si la persona ya ha interactuado con la web; si no, queda un botón bien visible. */
+  /* Vídeo de bienvenida de Alba (/alba-saludo.mp4). Los navegadores solo dejan sonar solos si la persona ya ha interactuado con la web; si no, queda un botón bien visible. */
   function initVoice() {
-    var card = document.getElementById('alba-card'); var box = card && card.querySelector('.ac-btns'); if (!box) return;
-    var au = new Audio('/audio/saludo.mp3'); au.preload = 'auto';
-    var btn = el('button', 'alba-snd', ''); btn.type = 'button'; btn.hidden = true;
-    var label = function () { btn.textContent = au.paused ? '🔊 Escuchar a Alba' : '⏸ Pausar'; btn.setAttribute('aria-label', au.paused ? 'Escuchar el saludo de Alba' : 'Pausar el saludo de Alba'); };
-    btn.addEventListener('click', function () { btn.classList.remove('pulse'); if (au.paused) { au.currentTime = au.ended ? 0 : au.currentTime; au.play().catch(function () {}); ev('Alba voz'); } else au.pause(); });
-    ['play', 'pause', 'ended'].forEach(function (n) { au.addEventListener(n, label); });
-    au.addEventListener('canplaythrough', function () {
-      if (!btn.hidden) return; btn.hidden = false; label();
-      if (store.get('alba_voz')) return; store.set('alba_voz', '1');
-      var pr = au.play(); if (pr && pr.then) pr.then(function () { ev('Alba voz auto'); }).catch(function () { btn.classList.add('pulse'); });
-    });
-    au.addEventListener('error', function () { btn.hidden = true; });
-    box.appendChild(btn);
+    var card = document.getElementById('alba-card'); var v = card && card.querySelector('#alba-video'); if (!v) return;
+    var btn = card.querySelector('.alba-play'); if (!btn) return;
+    var sync = function () { var go = v.paused || v.ended; btn.hidden = !go; btn.textContent = v.ended ? '↺ Ver otra vez' : '▶ Escuchar a Alba'; if (!go) btn.classList.remove('pulse'); };
+    var play = function () { if (v.ended) v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    btn.addEventListener('click', function () { play(); ev('Alba video'); });
+    v.addEventListener('click', function () { if (v.paused) play(); else v.pause(); });
+    ['play', 'pause', 'ended'].forEach(function (n) { v.addEventListener(n, sync); });
+    v.addEventListener('error', function () { btn.hidden = true; });
+    sync();
+    if (store.get('alba_voz')) return; store.set('alba_voz', '1');
+    var pr = v.play(); if (pr && pr.then) pr.then(function () { ev('Alba video auto'); }).catch(function () { btn.classList.add('pulse'); });
   }
   launcher();
   initVoice();

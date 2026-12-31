@@ -224,13 +224,13 @@ footer a{color:var(--muted)}
 .hero-grid{grid-template-columns:1fr 1.02fr;grid-template-areas:"text demo" "alba alba" "calc calc"}
 /* Alba en la portada */
 .alba-card{grid-area:alba;background:var(--panel);border:2px solid var(--signal);border-radius:1.1rem;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.alba-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.ac-media{position:relative;background:#000;width:100%;aspect-ratio:3/4;overflow:hidden}.ac-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;cursor:pointer}.alba-play{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);background:rgba(20,16,0,.78);white-space:nowrap}
 .ac-body{padding:1.2rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
 .ac-body h2{font-size:1.5rem;line-height:1.1}.ac-body p{margin:0;color:var(--muted);font-size:.98rem}.ac-body .ac-q{color:var(--fg);font-weight:700}
 .ac-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
-.alba-card{flex-direction:row}.alba-card img{width:min(42%,22rem);aspect-ratio:auto;height:auto;flex:none}.ac-body{justify-content:center;flex:1}
-@media(min-width:96rem){.hero .wrap{max-width:100rem}.hero-grid{grid-template-columns:.75fr .75fr 1fr 1fr;gap:2rem;grid-template-areas:"calc alba text demo"}.alba-card{flex-direction:column}.alba-card img{width:100%;aspect-ratio:3/4}}
-@media(max-width:58rem){.hero-grid{grid-template-areas:"text" "alba" "calc" "demo"}.alba-card{flex-direction:column}.alba-card img{width:100%;aspect-ratio:4/3;object-position:top 12%}}
+.alba-card{flex-direction:row}.alba-card .ac-media{width:min(42%,22rem);flex:none}.ac-body{justify-content:center;flex:1}
+@media(min-width:96rem){.hero .wrap{max-width:100rem}.hero-grid{grid-template-columns:.75fr .75fr 1fr 1fr;gap:2rem;grid-template-areas:"calc alba text demo"}.alba-card{flex-direction:column}.alba-card .ac-media{width:100%}}
+@media(max-width:58rem){.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "alba" "calc" "demo"}.alba-card{flex-direction:column}.alba-card .ac-media{width:100%;max-width:26rem;margin:0 auto}}
 @media(min-width:58.01rem) and (max-width:95.99rem){.hc{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1.5rem;align-items:end}.hc h2,.hc>p,.hc-out{grid-column:1/-1}.hc-out{flex-direction:row;align-items:baseline;gap:1rem;flex-wrap:wrap}.hc .btn{grid-column:1/-1}}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .chips a{border:1px solid var(--line2);border-radius:999px;padding:.5rem 1rem;color:var(--fg);text-decoration:none;font-size:.98rem;background:var(--panel)}
@@ -266,7 +266,7 @@ footer a{color:var(--muted)}
         <a class="btn" href="/calculadora-hora.html">Ver el cálculo completo</a>
       </aside>
       <aside class="alba-card" id="alba-card" aria-label="Alba, secretaria virtual de Monzai">
-        <img src="img/alba-torso.jpg" alt="Alba, la secretaria virtual de Monzai, sonriendo" width="720" height="960">
+        <div class="ac-media"><video id="alba-video" src="/alba-saludo.mp4" poster="/img/alba-saludo-poster.jpg" preload="metadata" playsinline aria-label="Vídeo de bienvenida de Alba, la secretaria virtual de Monzai"></video><button class="alba-snd alba-play" type="button">▶ Escuchar a Alba</button></div>
         <div class="ac-body">
           <h2>Hola, soy Alba</h2>
           <p>Tu secretaria virtual. Te doy la bienvenida a Monzai y te ayudo con tus dudas y con tu inscripción.</p>
