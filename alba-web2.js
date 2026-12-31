@@ -90,6 +90,11 @@
     var v = el('video', 'alba-v'); v.src = '/video/' + VID[k] + '.mp4'; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-label', 'Alba responde: ' + T[k].q);
     v.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
     v.addEventListener('error', function () { v.remove(); });
+    v.addEventListener('ended', function () {
+      var im = el('img', 'alba-v'); im.src = '/img/alba-reposo.jpg'; im.alt = 'Alba sonriendo. Pulsa para volver a escucharla'; im.title = 'Volver a escuchar';
+      im.addEventListener('click', function () { im.remove(); v.style.display = ''; v.currentTime = 0; v.play().catch(function () {}); });
+      v.style.display = 'none'; v.parentNode.insertBefore(im, v.nextSibling);
+    });
     msgs.appendChild(v); curV = v; msgs.scrollTop = msgs.scrollHeight;
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); ev('Alba video ' + k);
   }
@@ -152,6 +157,10 @@
     btn.addEventListener('click', function (e) { e.stopPropagation(); withSound(); ev('Alba video sonido'); });
     v.addEventListener('click', function () { if (v.muted || v.paused || v.ended) withSound(); else v.pause(); });
     ['play', 'pause', 'ended', 'volumechange'].forEach(function (n) { v.addEventListener(n, sync); });
+    var rest = el('img', ''); rest.src = '/img/alba-reposo.jpg'; rest.alt = ''; rest.setAttribute('aria-hidden', 'true'); rest.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none;display:none';
+    v.parentNode.insertBefore(rest, v.nextSibling);
+    v.addEventListener('ended', function () { rest.style.display = 'block'; });
+    v.addEventListener('play', function () { rest.style.display = 'none'; });
     v.addEventListener('error', function () { btn.hidden = true; });
     var first = function () { document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); if (!v.ended && !v.paused && v.muted) { v.muted = false; v.currentTime = 0; sync(); } };
     var start = function () {
