@@ -37,36 +37,38 @@
     legal: { q: '¿Las facturas valen para Hacienda?', a: ['Monzai genera facturas con numeración correlativa y los datos que exige la ley, y el registro de facturación con su código QR (Veri*Factu).', 'Por ahora no envía las facturas a la AEAT. Y las cifras de impuestos son orientativas: tu gestor debe revisarlas antes de presentar nada.'] },
     persona: { q: 'Hablar con una persona', a: ['Claro. Escríbenos a ' + MAIL + ' y te contesta una persona del equipo.'], mail: true }
   };
+  var SPOK = {"que": "Monzai es la app de presupuestos y facturas para autónomos de oficio. Cuentas el trabajo con una frase y el presupuesto sale hecho, con tus precios. Tu cliente lo acepta desde el móvil, tú lo pasas a factura con un toque y controlas quién te debe y cuánto ganas en cada trabajo.", "ventajas": "Con Monzai ganas horas libres, porque dictas el trabajo y el presupuesto sale hecho. Cobras antes, porque el cliente acepta con un enlace y ves quién te debe. Sabes si ganas dinero en cada trabajo. Y todo sin permanencia y sin límite de presupuestos ni de facturas.", "oficios": "Monzai sirve para unos 20 oficios: electricistas, fontaneros, albañiles, pintores, carpinteros, talleres de coches y motos, y muchos más. Al crear la cuenta eliges tu oficio y recibes tarifas de ejemplo que cambias por tus precios.", "precios": "Tienes tres planes sin permanencia, con presupuestos y facturas ilimitados. El Básico cuesta 8,45 € al mes, el Profesional 17,90 €, y el Premium 34,50 €, más IVA. Empiezas con 14 días gratis.", "prueba": "Para empezar la prueba se pide una tarjeta, pero no se cobra nada durante los 14 días. Te avisamos por correo antes de que termine, y puedes cancelar cuando quieras.", "empezar": "Empezar es muy fácil. Pulsa prueba 14 días gratis, crea tu cuenta con tu correo y confirma el correo. Elige tu oficio, crea tu empresa y haz tu primer presupuesto dictándolo. Si te atascas, escríbenos a info@monzai.es.", "hora": "Tengo una calculadora gratis, sin registrarte. Pones tus gastos, lo que quieres ganar y las horas que facturas, y te dice cuánto cobrar como mínimo por hora.", "legal": "Monzai genera facturas con numeración correlativa y los datos que exige la ley, y el registro de facturación con su código QR. Por ahora no las envía a la Agencia Tributaria, y tu gestor debe revisar las cifras de impuestos antes de presentar nada.", "persona": "Claro. Escríbenos a info@monzai.es y te contesta una persona del equipo.", "instalar": "No tienes que instalar nada. Monzai funciona desde el navegador, en el móvil y en el ordenador. Si quieres, la puedes añadir a la pantalla de inicio de tu móvil y se abre como una app.", "dictado": "Pulsas dictar y cuentas el trabajo con tus palabras, por ejemplo: cambiar tres enchufes y poner un punto de luz. Monzai propone las partidas con tus precios, tú lo revisas y lo guardas. En iPhone con Safari el dictado por voz no está disponible, pero puedes escribir la frase.", "mistarifas": "Sí, y es sencillo. Al elegir tu oficio, Monzai te carga tarifas de ejemplo, y tú las cambias por tus precios. Así, cada presupuesto sale con lo que tú cobras de verdad.", "acepta": "Tu cliente recibe el presupuesto por WhatsApp o por correo, con un enlace. Lo abre en el móvil, escribe su nombre y pulsa aceptar o rechazar. Tú ves el cambio al momento, sin llamadas ni papeles.", "factura": "Sí. Con un presupuesto aceptado, pulsas crear factura y se rellena sola con las mismas partidas. La revisas, la emites y ya tiene su número correlativo.", "cobros": "Sí. Ves qué facturas tienes pendientes y cuáles están vencidas, y con un toque envías un recordatorio de pago por WhatsApp o por correo. Cuando cobras, la marcas como cobrada.", "rentab": "Sí, es una de las cosas que más gustan. En cada trabajo ves lo contratado, lo cobrado, lo gastado y lo que te queda, con un aviso verde, ámbar o rojo. Así sabes si estás ganando dinero o perdiéndolo.", "escanear": "Sí. Haces una foto a la factura o al ticket y Monzai lee el proveedor, la fecha y los importes. Tú revisas los datos antes de guardar el gasto, porque la inteligencia artificial puede equivocarse.", "talleres": "Sí. Si tienes un taller de coches o motos, puedes guardar cada vehículo con su matrícula, sus kilómetros y su historial de trabajos, y elegirlo en el presupuesto.", "gestor": "Tu gestor no necesita usar Monzai. Cada trimestre, o cada año, descargas un paquete con tus facturas en Excel y en PDF, tus gastos con IVA y un resumen, y se lo pasas. Él lo revisa, porque Monzai no presenta impuestos.", "limites": "No. Los tres planes incluyen presupuestos y facturas ilimitados. Lo que cambia entre planes son los límites diarios y mensuales de la ayuda con inteligencia artificial y del escaneo de facturas.", "cancelar": "Sí, cuando quieras y sin permanencia. Cancelas desde Gestionar suscripción y sigues usando Monzai hasta el final del periodo que ya has pagado.", "finprueba": "Te avisamos por correo antes de que termine. Si no cancelas, empieza el plan que hayas elegido. Si cancelas antes, no pagas nada.", "pagos": "Los pagos los gestiona Stripe, una plataforma de pagos muy conocida. Monzai no guarda los datos de tu tarjeta.", "datos": "Tus datos son tuyos. Puedes descargarlos cuando quieras, y también borrar tu empresa o tu cuenta desde Mi empresa. Si quieres saber más, lee nuestra política de privacidad o escríbenos.", "usuarios": "Por ahora, cada cuenta es para una persona. Si tienes más de una empresa, puedes cambiar de una a otra desde la parte de arriba de la app.", "espana": "Monzai está pensada para autónomos de España: facturas con IVA español, en castellano, y pensadas para tu gestor.", "informatica": "Nada de informática. Si sabes mandar un WhatsApp, sabes usar Monzai: cuentas el trabajo, revisas y envías.", "quien": "No, soy Alba, la asistente virtual de Monzai. No soy una persona, pero te ayudo con tus dudas, y si prefieres hablar con alguien del equipo, escríbenos a info@monzai.es.", "conta": "Monzai no hace contabilidad completa. Es para presupuestos, facturas, cobros y ver con claridad cómo va tu negocio. La contabilidad la sigue llevando tu gestor."};
+  var KW = {"que": "monzai app aplicacion programa herramienta presupuestos facturas autonomos sirve hace", "ventajas": "ventajas beneficios ganar ahorrar horas cobrar antes mejor razones elegir interesa", "oficios": "oficio profesion electricista fontanero albañil pintor carpintero reformas sector gremio", "precios": "precio precios cuesta coste cuanto vale tarifa mensual mes euros plan planes basico profesional premium pagar cuota importe", "prueba": "prueba gratis gratuita probar tarjeta dias cobran", "empezar": "empezar registrarme registro inscribirme inscripcion alta cuenta crear comenzar entrar apuntarme", "hora": "calculadora hora cobrar tarifa horaria vale hora", "persona": "persona humano hablar contactar contacto telefono llamar correo email soporte atencion", "instalar": "instalar descargar app movil iphone android ordenador navegador pantalla inicio tienda", "dictado": "dictar dictado voz hablar microfono decir frase", "mistarifas": "precios tarifas partidas catalogo personalizar materiales cambiar", "acepta": "cliente acepta aceptar aprobar firmar enlace whatsapp correo enviar presupuesto", "factura": "factura facturar pasar convertir emitir numero", "cobros": "cobrar cobros reclamar deuda impago moroso morosos recordatorio pendiente", "rentab": "rentabilidad ganar dinero beneficio margen coste trabajo perder ganancia", "escanear": "escanear escaner foto ticket proveedor gasto leer", "talleres": "taller coche moto vehiculo matricula mecanico", "gestor": "gestor asesor contable trimestre impuestos iva irpf paquete excel", "limites": "limite limites ilimitado cuantos maximo cantidad", "cancelar": "cancelar baja permanencia compromiso dejar anular suscripcion", "finprueba": "acaba termina fin prueba despues cobro renovar", "pagos": "seguro pagar tarjeta stripe seguridad pago bancarios", "datos": "datos privacidad proteccion rgpd borrar descargar informacion personal", "usuarios": "usuarios varios empleados socio equipo compartir cuenta personas", "espana": "españa pais extranjero latinoamerica mexico español", "informatica": "informatica dificil complicado facil aprender usar sencillo manejar", "quien": "quien eres persona real robot alba humana", "conta": "contabilidad contable libros cuentas balance", "legal": "hacienda verifactu aeat legal valida factura ley impuestos"};
   var MENU = ['que', 'ventajas', 'oficios', 'precios', 'prueba', 'empezar', 'hora', 'persona'];
   var MORE = ['instalar', 'dictado', 'mistarifas', 'acepta', 'factura', 'cobros', 'rentab', 'escanear', 'talleres', 'gestor', 'limites', 'cancelar', 'finprueba', 'pagos', 'datos', 'usuarios', 'espana', 'informatica', 'quien', 'conta', 'legal'];
   var VID = { que: 'w02', ventajas: 'w03', oficios: 'w04', precios: 'w05', prueba: 'w06', empezar: 'w07', hora: 'w08', legal: 'w09', persona: 'w10', instalar: 'w14', dictado: 'w15', mistarifas: 'w16', acepta: 'w17', factura: 'w18', cobros: 'w19', rentab: 'w20', escanear: 'w21', talleres: 'w22', gestor: 'w23', limites: 'w24', cancelar: 'w25', finprueba: 'w26', pagos: 'w27', datos: 'w28', usuarios: 'w29', espana: 'w30', informatica: 'w31', quien: 'w32', conta: 'w33' };
   var KEYS = [
     ['quien', /eres (una )?(persona|humana|real|robot|ia)|qui[eé]n eres|eres real/],
-    ['persona', /persona|humano|hablar con|contact|telefono|tel[eé]fono|email|correo|whatsapp/],
+    ['persona', /persona|humano|hablar con|contact|tel[eé]fono|llamar|atenci[oó]n|soporte|alguien|email|escribir/],
     ['legal', /hacienda|verifactu|veri\*?factu|aeat|v[aá]lid|legal|ley/],
     ['hora', /calculadora|cu[aá]nto vale mi hora|valor.*hora|hora.*cobrar/],
     ['finprueba', /(termina|acaba|fin|despu[eé]s).{0,20}prueba|prueba.{0,20}(termina|acaba)|cuando acab/],
     ['cancelar', /cancel|de baja|\bbaja\b|permanencia|compromiso/],
     ['pagos', /seguro|stripe|guard.{0,15}tarjeta|datos de (mi )?tarjeta/],
-    ['dictado', /dict[aoe]|micr[oó]fono|por voz|hablar al/],
+    ['dictado', /dict[aoe]|micr[oó]fono|por voz|con voz|hablar al/],
     ['mistarifas', /mis (precios|tarifas)|mi tarifa|poner.{0,15}precios|cambiar.{0,15}(precio|tarifa)|partidas/],
-    ['acepta', /acepta|aprueba|firma|enlace/],
+    ['acepta', /acepta|aprueba|firma|enlace|whatsapp|mandar|enviar/],
     ['factura', /factura|facturar|facturaci/],
-    ['cobros', /cobr|reclam|deud|impag|recordatorio|moros/],
-    ['rentab', /rentab|gano dinero|ganancia|margen|beneficio|perd/],
+    ['cobros', /cobr|reclam|deud|impag|recordatorio|moros|no (me )?pag/],
+    ['rentab', /rentab|gan\w{0,4} dinero|ganancia|margen|beneficio|perd/],
     ['escanear', /escane|foto|ticket|gasto|proveedor/],
     ['talleres', /taller|veh[ií]culo|matr[ií]cula|coche|\bmoto/],
     ['gestor', /gestor|asesor|contable|trimestre|impuesto/],
     ['limites', /l[ií]mite|ilimitad|cu[aá]ntos presupuestos/],
-    ['instalar', /instal|descarg|app store|play store|navegador|tablet|ordenador|m[oó]vil/],
+    ['instalar', /instal|descarg|app store|play store|iphone|android|\bios\b|navegador|tablet|pantalla de inicio|desde el (m[oó]vil|ordenador)/],
     ['datos', /mis datos|datos personales|privacidad|rgpd|protecci[oó]n de datos|borrar.{0,10}(cuenta|datos)/],
-    ['usuarios', /usuario|empleado|socio|trabajador|varias personas|equipo de trabajo/],
+    ['usuarios', /usuario|empleado|socio|trabajador|varias personas|equipo de trabajo|mi mujer|mi pareja|a la vez|dos personas|compartir/],
     ['espana', /espa[nñ]a|extranjero|otro pa[ií]s|latinoam|m[eé]xico|argentina/],
-    ['informatica', /inform[aá]tica|dif[ií]cil|complicad|aprender|no s[eé] usar/],
+    ['informatica', /inform[aá]tica|dif[ií]cil|complicad|aprender|no s[eé] usar|torpe|manejar|f[aá]cil de usar/],
     ['conta', /contabilidad|contable completa|libro de/],
-    ['prueba', /prueba|tarjeta|14 d[ií]as|gratis|gratuit/],
+    ['prueba', /prueba|tarjeta|14 d[ií]as|gratis|gratuit|(pagar|pago).{0,25}prob|prob.{0,25}(pagar|pago)/],
     ['precios', /precio|cuesta|cu[aá]nto|plan(es)?\b|pagar|tarifa|barat|permanencia|cancelar/],
-    ['empezar', /empez|inscri|regist|crear.*cuenta|cuenta|dar.*alta|probar|comenzar|iniciar|entrar/],
+    ['empezar', /empez|empiez|inscri|regist|crear.*cuenta|cuenta|dar.*alta|probar|comenzar|iniciar|entrar/],
     ['oficios', /oficio|electric|fontan|alba[ñn]il|pintor|carpint|taller|mec[aá]nic|cerraj|jardin|limpiez|cristal|mudanza|inform[aá]tic|piscina|plagas|climatiz|tejad|solador|escayol|herrer|electrodom/],
     ['ventajas', /ventaja|benefici|ganar|ahorr|por qu[eé]|para qu[eé] me|me sirve|interesa/],
     ['que', /qu[eé] es|para qu[eé]|sirve|funciona|monzai|app|aplicaci/]
@@ -158,10 +160,16 @@
   }
   function ctaLink() { var a = el('a', 'cta', 'Probar 14 días gratis'); a.href = APP; a.addEventListener('click', function () { ev('Alba CTA'); }); return a; }
   function say(k, fromBtn) {
-    wantAnchor = true; anchorEl = null;
+    if (fromBtn) { wantAnchor = true; anchorEl = null; }
     var t = T[k]; lastK = k; if (fromBtn) bubble(t.q, 'me'); ev('Alba ' + k); vid(k);
-    t.a.forEach(function (p) { bubble(p, 'bot'); });
+    var sp = SPOK[k], longTxt = t.a.join(' ');
+    (sp ? [sp] : t.a).forEach(function (p) { bubble(p, 'bot'); });
     var extra = [];
+    if (sp && longTxt.length > sp.length * 1.25) {
+      var db = el('button', '', 'Ver detalle'); db.type = 'button';
+      db.addEventListener('click', function () { var row = db.parentNode, first = null; db.remove(); t.a.forEach(function (p) { var b = bubble(p, 'bot'); msgs.insertBefore(b, row); if (!first) first = b; }); msgs.scrollTop += first.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 6; });
+      extra.push(db);
+    }
     if (t.cta) extra.push(ctaLink());
     if (t.link) { var l = el('a', '', t.link[0]); l.href = t.link[1]; if (t.link[1].charAt(0) === '#') l.addEventListener('click', function () { closePanel(); }); extra.push(l); }
     if (t.mail) { var m = el('a', 'cta', 'Escribir a ' + MAIL); m.href = 'mailto:' + MAIL; extra.push(m); }
@@ -169,12 +177,31 @@
     bubble('¿Quieres saber algo más?', 'bot');
     options(MENU.filter(function (x) { return x !== k; }), extra);
   }
+  var STOP = 'para como que los las del con una uno unos unas por mis sus mas muy hay son esta este eso esa pero porque cuando donde quien puedo puede pueden quiero quiero tengo tiene tienen sobre desde hasta todo toda todos todas ser estar sea algo nada'.split(' ');
+  function stems(s) {
+    var out = {}; s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ0-9 ]/g, ' ').split(/\s+/).forEach(function (w) { if (w.length >= 3 && STOP.indexOf(w) < 0) out[w.slice(0, 5)] = 1; });
+    return out;
+  }
+  var IDX = null;
+  function buildIdx() {
+    IDX = {}; var df = {};
+    Object.keys(T).forEach(function (k) { var kw = stems(KW[k] || ''), tx = stems(T[k].q + ' ' + (SPOK[k] || T[k].a.join(' '))); IDX[k] = { kw: kw, tx: tx }; var all = {}; Object.keys(kw).concat(Object.keys(tx)).forEach(function (s) { all[s] = 1; }); Object.keys(all).forEach(function (s) { df[s] = (df[s] || 0) + 1; }); });
+    Object.keys(IDX).forEach(function (k) { IDX[k].df = df; });
+  }
+  function rank(text) {
+    if (!IDX) buildIdx(); var inp = Object.keys(stems(text)); var res = [];
+    Object.keys(T).forEach(function (k) { var sc = 0, d = IDX[k].df; inp.forEach(function (s) { var w = 1 / Math.sqrt(d[s] || 1); if (IDX[k].kw[s]) sc += 2 * w; else if (IDX[k].tx[s]) sc += w; }); if (sc > 0) res.push([k, sc]); });
+    res.sort(function (a, b) { return b[1] - a[1]; }); return res;
+  }
   function free(text) {
     text = text.trim(); if (!text) return; wantAnchor = true; anchorEl = null; bubble(text, 'me');
     var n = text.toLowerCase();
     if (/^(muchas )?(gracias|vale|ok|perfecto|genial)[\s.!]*$/.test(n)) { clip('w12', 'de nada'); bubble('¡De nada! Aquí estoy para lo que necesites.', 'bot'); return options(MENU, [ctaLink()]); }
     if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches)\b/.test(n)) { bubble('¡Hola! Encantada de ayudarte. ¿Qué te gustaría saber?', 'bot'); return options(MENU); }
-    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(n)) { var t = T[KEYS[i][0]]; ev('Alba ' + KEYS[i][0]); vid(KEYS[i][0]); t.a.forEach(function (p) { bubble(p, 'bot'); }); var ex = []; if (t.cta) ex.push(ctaLink()); if (t.link) { var l = el('a', '', t.link[0]); l.href = t.link[1]; ex.push(l); } if (t.mail) { var mm = el('a', 'cta', 'Escribir a ' + MAIL); mm.href = 'mailto:' + MAIL; ex.push(mm); } return options(MENU.filter(function (x) { return x !== KEYS[i][0]; }), ex); }
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(n)) return say(KEYS[i][0], false);
+    var rk = rank(text);
+    if (rk.length && rk[0][1] >= 1.8 && (rk.length === 1 || rk[0][1] >= 1.6 * rk[1][1])) { bubble('Creo que te refieres a: «' + T[rk[0][0]].q + '»', 'bot'); return say(rk[0][0], false); }
+    if (rk.length && rk[0][1] >= 0.5) { clip('w11', 'no lo tengo preparado'); bubble('Eso no lo tengo preparado, perdona: soy una asistente virtual con respuestas fijas. ¿Te refieres a alguna de estas? Si no, escríbenos a ' + MAIL + ' y te contesta una persona.', 'bot'); return options(rk.slice(0, 3).map(function (x) { return x[0]; })); }
     clip('w11', 'no lo tengo preparado'); bubble('Eso no lo tengo preparado, perdona: soy una asistente virtual con respuestas fijas. Elige una opción o escríbenos a ' + MAIL + ' y te contesta una persona.', 'bot'); options(MENU);
   }
   function openPanel(startTour) {
@@ -187,7 +214,7 @@
     var w = el('div'); w.appendChild(el('b', '', 'Alba')); w.appendChild(el('small', '', 'Secretaria virtual de Monzai')); h.appendChild(w);
     var x = el('button', 'alba-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el chat'); x.addEventListener('click', closePanel); h.appendChild(x);
     msgs = el('div', 'alba-m'); msgs.setAttribute('aria-live', 'polite');
-    var f = el('form', 'alba-f'); input = el('input'); input.type = 'text'; input.maxLength = 200; input.placeholder = 'Escribe tu duda…'; input.setAttribute('aria-label', 'Escribe tu duda'); input.autocomplete = 'off';
+    var f = el('form', 'alba-f'); input = el('input'); input.type = 'text'; input.maxLength = 200; input.placeholder = 'Escribe tu duda, por ejemplo: ¿cuánto cuesta?'; input.setAttribute('aria-label', 'Escribe tu duda'); input.autocomplete = 'off';
     var s = el('button', '', 'Enviar'); s.type = 'submit'; f.appendChild(input); f.appendChild(s);
     f.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; free(v); });
     var n = el('div', 'alba-n'); n.appendChild(document.createTextNode('Soy una asistente virtual con respuestas preparadas, no una persona. ')); var pa = el('a', '', 'Privacidad'); pa.href = '/privacidad.html'; n.appendChild(pa);
